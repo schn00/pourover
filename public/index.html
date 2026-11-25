@@ -1282,6 +1282,56 @@ body[data-view="brew"] details.rx:not([open]) .sect{border-radius:12px;border-bo
 body[data-view="brew"] details.rx{margin-top:0}
 body[data-view="brew"] dl.facts dt{color:var(--label)}
 body[data-view="brew"] .acts .btn,body[data-view="brew"] .btn{border-radius:12px}
+
+/* brew along: one-tap start on the closed chip, live clock while brewing */
+#brewForm .alongwrap{position:relative;margin:0 14px 14px}
+#brewForm .alongwrap>.along{margin:0}
+#brewForm .alongwrap.hasquick .bachip{padding-right:var(--qw,96px)}
+#brewForm .baquick{position:absolute;right:6px;top:6px;height:32px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9px;padding:0 12px;
+  background:var(--accent);color:#fff;font-size:13.5px;font-weight:650;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+#brewForm .baquick[hidden]{display:none}
+#brewForm .alongwrap .alab{white-space:nowrap;flex:none}
+#brewForm .baquick svg{width:13px;height:13px;fill:currentColor;flex:none}
+#brewForm .baquick .qd{width:7px;height:7px;border-radius:50%;flex:none}
+#brewForm .baquick .qt{max-width:132px;overflow:hidden;text-overflow:ellipsis}
+#brewForm .baquick.run{background:#0F172A;color:#EEF2FF}
+#brewForm .baquick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[data-theme="dark"] #brewForm .baquick{color:#04070D}
+[data-theme="dark"] #brewForm .baquick.run{background:#1E293B;color:#E2E8F0}
+
+/* brew mode: the clock leads, the countdown gets a bar, alerts in the next step's color */
+.bm .bmmid{gap:2px}
+.bm .bmtm{margin-top:2px;font-size:clamp(44px,14vw,58px);font-weight:750;font-stretch:112%;letter-spacing:-.035em;line-height:1}
+.bm .bmof{font-size:12.5px;font-weight:600;color:#6E7AA3}
+.bm .bmtgrow{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:6px}
+.bm .bmtg{font-size:24px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+.bm .bmtg small{font-size:14px;font-weight:600;margin:0;color:inherit;opacity:.75}
+.bm .bmadd{margin-top:0;font-size:11px;padding:1px 7px;line-height:1.35}
+.bm .bmnxt{font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;color:#AFC0FF}
+[data-theme="light"] .bm .bmnxt{color:#3B4FC4}
+.bm .bmpn{--pnbg:#121A33;display:block;padding:11px 14px 12px;transition:background .3s ease}
+.bm .bmpr{display:flex;align-items:baseline;gap:9px;min-width:0}
+.bm .bmpr .bmnxg{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bm .bmpn .bmcd{margin-left:auto;font-size:36px;font-weight:750;font-stretch:112%;letter-spacing:-.03em;line-height:1;color:inherit;transition:color .3s ease}
+.bm .bmpr{align-items:center;min-height:40px}
+.bm .bmpn.warn{background:color-mix(in srgb,var(--nc) 16%,var(--pnbg))}
+.bm .bmpn.warn .bmcd{color:var(--nc)}
+.bm .bmpn.soon{animation:bmwarn .5s ease-in-out infinite alternate}
+@keyframes bmwarn{from{background:color-mix(in srgb,var(--nc) 16%,var(--pnbg))}to{background:color-mix(in srgb,var(--nc) 42%,var(--pnbg))}}
+.bmwash{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0}
+.bmwash.go{animation:bmwash 1.2s ease-out}
+@keyframes bmwash{0%{opacity:0}12%{opacity:.34}100%{opacity:0}}
+[data-theme="light"] .bm .bmpn{--pnbg:#FFFFFF}
+[data-theme="light"] .bm .bmof{color:#6A7396}
+[data-theme="light"] .bm .bmpn .bmcd{color:#141A2E}
+[data-theme="light"] .bm .bmpn.warn .bmcd{color:var(--nc)}
+@media (prefers-reduced-motion:reduce){.bm .bmpn.soon,.bmwash.go{animation:none}}
+/* Start/Stop, Reset and Done stay pinned to the bottom of the sheet, whatever the screen height. */
+.bm .bmfoot{position:sticky;bottom:calc(-14px - env(safe-area-inset-bottom,0px));z-index:1;margin-top:auto;display:flex;flex-direction:column;gap:4px;
+  padding:10px 0 calc(14px + env(safe-area-inset-bottom,0px));margin-bottom:calc(-14px - env(safe-area-inset-bottom,0px));background:#0B1020}
+.bm .bmfoot .bmgo{margin-top:0}
+[data-theme="light"] .bm .bmfoot{background:#F5F6FA}
+.bm .bmring{width:min(100%,max(210px,calc(100dvh - 440px)))}
 </style>
 </head>
 <body>
@@ -1894,6 +1944,7 @@ function viewLog(mode, id) {
         <div class="rc rgap" aria-hidden="true"></div>
       </div>
       <label class="rmeth"><span>method</span><input data-k="method" data-r list="dl-method" value="${v(d.method)}" placeholder="Center pours"></label>
+      <div class="alongwrap">
       <details class="along" id="along">
         <summary class="bachip"><span class="alab">Brew along</span><span class="bawhat" id="baWhat">recipes</span><svg class="bachev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
         <div class="alongbody">
@@ -1921,6 +1972,8 @@ function viewLog(mode, id) {
           </div>
         </div>
       </details>
+      <button type="button" class="baquick" id="baQuick" hidden></button>
+      </div>
     </section>
 
     <section class="lsec gsec">
@@ -2361,6 +2414,41 @@ function alongPaint() {
     $("#chBrewer").textContent = r.brewer;
     $("#chName").innerHTML = esc(r.name) + (!r.mine && r.by ? ` <span>${esc(r.by)}</span>` : "");
   }
+  paintQuick();
+}
+/* The closed chip carries a Start button for the remembered recipe, and the clock once a brew is underway. */
+function paintQuick() {
+  const q = $("#baQuick"), along = $("#along"); if (!q || !along) return;
+  const wrap = q.parentElement, r = AL.recipe, show = !!r && !along.open;
+  q.hidden = !show; wrap.classList.toggle("hasquick", show);
+  if (!show) return;
+  const running = AL.tick != null, active = running || AL.elapsed > 0;
+  q.classList.toggle("run", active);
+  if (active) {
+    const steps = alongScaled().steps, n = steps.length;
+    let cur = 0; steps.forEach((st, i) => { if (AL.elapsed >= st.t) cur = i; });
+    const col = cur === n - 1 ? "#F0A24A" : BM_COLORS[cur % (BM_COLORS.length - 1)]; // the chip sits on ink here
+    const txt = `${mmss(Math.floor(AL.elapsed))} · ${stepLabel(steps[cur], cur)}${running ? "" : " · paused"}`;
+    q.innerHTML = `<span class="qd" style="background:${col}"></span><span class="qt">${esc(txt)}</span>`;
+    q.setAttribute("aria-label", `${r.name}, ${txt}. Open brew mode`);
+  } else {
+    q.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Start`;
+    q.setAttribute("aria-label", `Start brewing ${r.name}`);
+  }
+  wrap.style.setProperty("--qw", q.offsetWidth + 14 + "px");
+}
+/* Method follows the recipe. force: always replace (Start); otherwise only fill an empty or recipe-written method. */
+const rxMethod = (r) => (r.by && r.by !== "yours" ? `${r.name} (${r.by})` : r.name);
+const isRecipeMethod = (v) => {
+  const k = normKey(v);
+  return Object.values(RECIPES).flat().some((r) => normKey(rxMethod(r)) === k) || myRecipes().some((r) => normKey(r.name) === k);
+};
+function alongMethod(force) {
+  const r = AL.recipe, f = $('[data-k="method"]'); if (!r || !f) return;
+  const want = rxMethod(r), cur = f.value.trim();
+  if (cur === want || (!force && cur && !isRecipeMethod(cur))) return;
+  f.value = want;
+  if (force && FORM) FORM.dirty = true;
 }
 function alongScaled() {
   const r = AL.recipe; if (!r) return null;
@@ -2430,6 +2518,7 @@ function paintAlong() {
     $("#mStep").textContent = stepLabel(st, cur) + (running ? "" : ", paused");
     $("#mDot").style.background = col;
   }
+  paintQuick();
   if (!bm) return;
 
   // ring: one arc per step, filled as time passes
@@ -2448,28 +2537,38 @@ function paintAlong() {
 
   $("#bmSt").textContent = stepLabel(st, cur); $("#bmSt").style.color = col;
   const tg = $("#bmTg");
-  tg.innerHTML = `${st.cum ?? lastCum}<small>g</small>`;
+  tg.innerHTML = `${st.cum ?? lastCum}<small> g</small>`;
+  tg.style.color = col;
   const add = cur > 0 && st.add > 0 ? st.add : 0;
   $("#bmAdd").hidden = !add; $("#bmAdd").style.background = col; $("#bmAdd").textContent = `+${add} g`;
-  $("#bmTm").innerHTML = `${mmss(Math.floor(AL.elapsed))}<small>/ ${mmss(total)}</small>`;
+  // The running clock is the big number; the countdown to the next step gets its own bar.
+  $("#bmTm").textContent = mmss(Math.floor(AL.elapsed));
+  $("#bmOf").textContent = `of ${mmss(total)}`;
   const left = nx ? Math.max(0, Math.ceil(nx.t - AL.elapsed)) : 0;
+  const nc = nx ? bmColor(cur + 1, n) : col, pn = $("#bmPn");
+  pn.style.setProperty("--nc", nc);
   $("#bmNxs").textContent = nx ? stepLabel(nx, cur + 1) : "done";
-  $("#bmNxs").style.color = nx ? bmColor(cur + 1, n) : "";
-  $("#bmNxg").textContent = nx && nx.cum != null ? `to ${nx.cum} g` : "";
-  $("#bmCd").textContent = nx ? `in ${mmss(left)}` : "";
-  $("#bmPn").classList.toggle("soon", running && !!nx && left <= 3);
+  $("#bmNxs").style.color = nx ? nc : "";
+  $("#bmNxg").textContent = nx && nx.cum != null ? `${nx.cum} g` : "";
+  $("#bmNxt").textContent = nx ? `at ${mmss(nx.t)}` : "";
+  // The next box stays quiet until the last 5 s: then it lights up and counts 5 to 1, blinking for the last 3.
+  const warn = running && !!nx && left <= 5;
+  $("#bmCd").textContent = warn ? String(Math.max(1, left)) : "";
+  pn.classList.toggle("warn", warn);
+  pn.classList.toggle("soon", running && !!nx && left <= 3);
   $("#bmTl").innerHTML = steps.map((s, k) => `<div class="bmrow ${AL.elapsed > 0 && k < cur ? "done" : k === cur ? "now" : ""}"><b>${mmss(s.t)}</b>
     <span class="d" style="${k <= cur ? "background:" + bmColor(k, n) : ""}"></span><span>${esc(stepLabel(s, k))}</span><b>${s.cum != null ? s.cum + " g" : ""}</b></div>`).join("");
   $("#bmDone").disabled = AL.elapsed < 1;
   $("#bmReset").disabled = AL.elapsed < 1 && !running;
 
-  // a new step: slide the number in, flash the edge, buzz where the phone allows it
+  // a new step: slide the number in, wash the screen in the step's color, buzz where the phone allows it
   if (AL.step !== cur) {
     tg.classList.remove("in"); void tg.offsetWidth; tg.classList.add("in");
     if (running && AL.step != null) {
-      const sh = $("#bmSheet"); sh.style.boxShadow = `inset 0 0 0 3px ${col}`;
-      setTimeout(() => { sh.style.boxShadow = ""; }, 350);
-      try { navigator.vibrate?.(70); } catch {}
+      const sh = $("#bmSheet"); sh.style.boxShadow = `inset 0 0 0 4px ${col}`;
+      clearTimeout(AL.flashT); AL.flashT = setTimeout(() => { sh.style.boxShadow = ""; }, 1200);
+      const w = $("#bmWash"); w.style.background = col; w.classList.remove("go"); void w.offsetWidth; w.classList.add("go");
+      try { navigator.vibrate?.([180, 90, 180]); } catch {}
     }
     AL.step = cur;
   }
@@ -2493,7 +2592,7 @@ function alongFill(full) {
     set("temp", unit === "C" ? round(fToC(r.tempF), 1) : r.tempF);
     if (hasBloom) set("bloomS", second.t); else clear("bloomS");
     set("pours", sc.steps.filter((x) => x.cum != null).length);
-    set("method", r.by && r.by !== "yours" ? `${r.name} (${r.by})` : r.name);
+    set("method", rxMethod(r));
   }
   FORM.dirty = true;
   if (full && FORM) FORM.bloomOpen = false;
@@ -2542,12 +2641,13 @@ function bmBuild() {
     <div class="bmhd"><div><div class="bmrn" id="bmName"></div><div class="bmch" id="bmChips"></div></div>
       <button type="button" class="bmx" id="bmClose" aria-label="Close brew mode"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <div class="bmring"><div class="bmglow" id="bmGlow"></div><svg viewBox="0 0 120 120" id="bmRing" aria-hidden="true"></svg>
-      <div class="bmmid" aria-live="polite"><span class="bmst" id="bmSt"></span><span class="bmtg" id="bmTg"></span><span class="bmadd" id="bmAdd" hidden></span><span class="bmtm" id="bmTm"></span></div></div>
-    <div class="bmpn" id="bmPn"><span class="bmlab">next</span><span class="bmnxs" id="bmNxs"></span><span class="bmnxg" id="bmNxg"></span><span class="bmcd" id="bmCd"></span></div>
+      <div class="bmmid"><span class="bmst" id="bmSt" aria-live="polite"></span><span class="bmtm" id="bmTm" role="timer"></span><span class="bmof" id="bmOf"></span>
+        <span class="bmtgrow"><span class="bmtg" id="bmTg"></span><span class="bmadd" id="bmAdd" hidden></span></span></div></div>
+    <div class="bmpn" id="bmPn"><div class="bmpr"><span class="bmlab">next</span><span class="bmnxs" id="bmNxs"></span><span class="bmnxg" id="bmNxg"></span><span class="bmnxt" id="bmNxt"></span><span class="bmcd" id="bmCd" role="timer"></span></div></div>
     <details class="bmfold" id="bmFold" open><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>Full recipe</summary><div class="bmtl" id="bmTl"></div></details>
-    <button type="button" class="bmgo" id="bmGo">Start</button>
-    <div class="bmsub"><button type="button" id="bmReset">Reset</button><button type="button" id="bmDone">Done</button></div>
-  </div></div>`;
+    <div class="bmfoot"><button type="button" class="bmgo" id="bmGo">Start</button>
+    <div class="bmsub"><button type="button" id="bmReset">Reset</button><button type="button" id="bmDone">Done</button></div></div>
+  </div></div><div class="bmwash" id="bmWash" aria-hidden="true"></div>`;
   document.body.appendChild(el);
   $("#bmGo").addEventListener("click", () => (AL.tick ? alongStop() : alongStart()));
   $("#bmReset").addEventListener("click", alongReset);
@@ -2608,7 +2708,12 @@ function initLogExtras() {
     const gear = ($('[data-k="brewer"]')?.value || "").trim();
     let last = null; try { last = JSON.parse(LS.get("brewlog:alongLast") || "null"); } catch {}
     AL.brewer = gear ? brewerKey(gear) : (last?.brewer || RECIPE_BREWERS[0]);
-    if (last && normKey(last.brewer || "") === normKey(AL.brewer)) AL.recipe = alongList(AL.brewer).find((r) => r.name === last.name) || null;
+    // The method carried over from your last brew syncs across devices, so it names the recipe first;
+    // this device's own memory of the last pick is the fallback.
+    const meth = normKey($('[data-k="method"]')?.value || "");
+    const list = alongList(AL.brewer);
+    if (meth) AL.recipe = list.find((r) => normKey(rxMethod(r)) === meth || normKey(r.name) === meth) || null;
+    if (!AL.recipe && last && normKey(last.brewer || "") === normKey(AL.brewer)) AL.recipe = list.find((r) => r.name === last.name) || null;
     AL.base = num($('[data-k="dose"]')?.value);
   }
   paintProcess();
@@ -2638,10 +2743,11 @@ function initLogExtras() {
 
   const along = $("#along");
   along.open = LS.get("brewlog:alongOpen") === "1";
-  along.addEventListener("toggle", () => LS.set("brewlog:alongOpen", along.open ? "1" : "0"));
+  along.addEventListener("toggle", () => { LS.set("brewlog:alongOpen", along.open ? "1" : "0"); paintQuick(); });
 
   alongPaint();
   renderAlong();
+  if (!FORM.editing) alongMethod(false); // a remembered recipe fills an empty method
 
   $("#brewerPick").addEventListener("change", (e) => {
     AL.brewer = e.target.value;
@@ -2671,8 +2777,12 @@ function initLogExtras() {
     const b = e.target.closest("[data-sc]"); if (!b || !AL.recipe) return;
     alongSetDose(b.dataset.sc === "base" ? AL.base : AL.recipe.dose);
   });
-  $("#bmOpen").addEventListener("click", bmOpen);
+  $("#bmOpen").addEventListener("click", () => { alongMethod(true); bmOpen(); });
   $("#bmMini").addEventListener("click", bmOpen);
+  $("#baQuick").addEventListener("click", () => {
+    if (AL.tick == null && !(AL.elapsed > 0)) alongMethod(true); // a fresh start, not reopening a brew underway
+    bmOpen();
+  });
   window.addEventListener("hashchange", () => { alongStop(); bmClose(); }, { once: true });
 }
 
@@ -2814,11 +2924,12 @@ function viewRecipes() {
       PREFILL = { brewer: r.brewer, dose: round(dose, 1), waterG: Math.round(dose * r.ratio), tempF: r.tempF,
         grind: r.grind || "", pours: wp.length, method: r.name };
       if (wp.length) { PREFILL.bloomG = Math.round(wp[0][1] * k); PREFILL.bloomS = wp[1] ? wp[1][0] : null; }
+      LS.set("brewlog:alongLast", JSON.stringify({ brewer: r.brewer, name: r.name })); // brew along opens on this recipe
       go("log"); return;
     }
     if (btn.dataset.rx === "mine") {
       PREFILL = { brewer, dose: round(best.dose, 1), waterG: best.ratio && best.dose ? Math.round(best.dose * best.ratio) : null,
-        tempF: best.tempF ? round(best.tempF, 1) : null, grind: best.grind == null ? "" : String(best.grind) };
+        tempF: best.tempF ? round(best.tempF, 1) : null, grind: best.grind == null ? "" : String(best.grind), method: `Your best ${brewer}` };
     } else {
       const r = (RECIPES[brewer] || [])[Number(btn.dataset.rx)];
       if (!r) return;
@@ -2826,6 +2937,7 @@ function viewRecipes() {
       const wp = r.pours.filter((x) => isNum(x[1]));
       PREFILL = { brewer, dose: round(dose, 1), waterG: Math.round(dose * r.ratio), tempF: r.tempF,
         pours: wp.length, method: `${r.name} (${r.by})` };
+      LS.set("brewlog:alongLast", JSON.stringify({ brewer, name: r.name }));
       if (!r.immersion && wp.length) { PREFILL.bloomG = Math.round(wp[0][1] * k); PREFILL.bloomS = wp[1] ? wp[1][0] : null; }
     }
     go("log");
