@@ -1,6 +1,7 @@
 // Dialed — Cloudflare Worker (the display name lives in public/index.html and manifest.webmanifest)
 // Serves the app from /public and exposes: GET /api/config, POST /api/session,
-// POST /api/signout, POST /api/sync, POST /api/bag/scan, POST /api/bag/link.
+// POST /api/signout, POST /api/sync, POST /api/bag/scan, POST /api/bag/link,
+// POST /api/share, GET /api/shares, POST /api/share/delete, and public pages at /s/<id>.
 //
 // Identity: Google Sign-In. The browser gets an ID token from Google, posts it
 // once to /api/session, and the worker verifies it and hands back a long-lived
@@ -36,6 +37,15 @@ export default {
         return await handleApi(request, env, url, ctx);
       } catch (err) {
         return json({ error: err.message || "Server error", ...(err.code ? { code: err.code } : {}) }, err.status || 500);
+      }
+    }
+    // Shared links: public, read-only, no sign-in.
+    const sm = url.pathname.match(/^\/s\/([^/]+)\/?$/);
+    if (sm && request.method === "GET") {
+      try {
+        return await renderShare(sm[1], env);
+      } catch (err) {
+        return new Response("Something went wrong opening this link.", { status: 500 });
       }
     }
     return env.ASSETS.fetch(request);
@@ -123,6 +133,19 @@ async function handleApi(request, env, url, ctx) {
 
   if (url.pathname === "/api/bag/link" && request.method === "POST") {
     return json(await fillFromLink(await readJson(request), env));
+  }
+
+  if (url.pathname === "/api/share" && request.method === "POST") {
+    return json(await createShare(await readJson(request), email, env, url));
+  }
+
+  if (url.pathname === "/api/shares" && request.method === "GET") {
+    const list = await shareList(env, email);
+    return json({ shares: list.map((x) => ({ ...x, url: `${url.origin}/s/${x.id}` })) });
+  }
+
+  if (url.pathname === "/api/share/delete" && request.method === "POST") {
+    return json(await deleteShare(await readJson(request), email, env));
   }
 
   throw httpError(404, "Not found");
@@ -750,6 +773,261 @@ function capError() {
   const e = httpError(429, CAP_MESSAGE);
   e.code = "cap";
   return e;
+}
+
+// ---------- Sharing ----------
+//
+// POST /api/share         { kind: "brew", brewId } | { kind: "bags" }  -> { id, url }
+// GET  /api/shares        -> { shares: [{ id, kind, title, sub, createdAt, url }] }
+// POST /api/share/delete  { id }                                      -> { ok }
+// GET  /s/<id>            public, read-only page (no sign-in)
+//
+// A brew link is a snapshot taken when it's shared: the bag, rating, taste and recipe,
+// never the tasting notes, the advice or the owner's email. The bag list link is live:
+// it reads the owner's current active bags each time it's opened.
+
+const MAX_SHARES = 200;
+const SHARE_ALPHABET = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function shareId() {
+  const b = crypto.getRandomValues(new Uint8Array(12));
+  return [...b].map((x) => SHARE_ALPHABET[x % SHARE_ALPHABET.length]).join("");
+}
+
+async function shareList(env, email) {
+  return (await env.BREWLOG.get(`shares:${email}`, "json")) || [];
+}
+
+async function createShare(body, email, env, url) {
+  const kind = body.kind === "bags" ? "bags" : body.kind === "brew" ? "brew" : null;
+  if (!kind) throw httpError(400, "Nothing to share");
+  const list = await shareList(env, email);
+  const link = (id) => `${url.origin}/s/${id}`;
+
+  if (kind === "bags") {
+    const have = list.find((s) => s.kind === "bags");
+    if (have) return { id: have.id, url: link(have.id) };
+    const id = shareId();
+    await env.BREWLOG.put(`share:${id}`, JSON.stringify({ kind, owner: email, createdAt: Date.now() }));
+    list.unshift({ id, kind, title: "My bags", sub: "live · active bags", createdAt: Date.now() });
+    await env.BREWLOG.put(`shares:${email}`, JSON.stringify(list.slice(0, MAX_SHARES)));
+    return { id, url: link(id) };
+  }
+
+  const brewId = String(body.brewId || "");
+  const have = list.find((s) => s.kind === "brew" && s.brewId === brewId);
+  if (have) return { id: have.id, url: link(have.id) };
+  if (list.length >= MAX_SHARES) throw httpError(400, "That's a lot of shared links. Turn some off in Settings first.");
+
+  const blob = (await env.BREWLOG.get(`user:${email}`, "json")) || { records: {} };
+  const recs = blob.records || {};
+  const b = recs[brewId];
+  if (!b || b.type !== "brew" || b.deleted) throw httpError(404, "That brew hasn't synced yet. Try again in a moment.");
+  const g = recs[b.bagId] && !recs[b.bagId].deleted ? recs[b.bagId] : null;
+  const dd = g ? daysOffRoast(g, b.date) : null;
+  const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o && o[k] != null && o[k] !== "").map((k) => [k, o[k]]));
+  const snap = {
+    kind, createdAt: Date.now(), owner: email, brewId,
+    unit: (recs.settings && recs.settings.tempUnit) === "C" ? "C" : "F",
+    bag: g ? { ...pick(g, ["beans", "roaster", "roastType", "origin", "region", "process", "variety", "producer", "elevation", "decaf"]), days: dd ? dd.adjusted : null } : null,
+    brew: pick(b, ["date", "rating", "taste", "grind", "grinder", "dose", "waterG", "tempF", "waterType", "brewer", "filter", "bloomG", "bloomS", "pours", "timeS", "method"]),
+  };
+  const id = shareId();
+  await env.BREWLOG.put(`share:${id}`, JSON.stringify(snap));
+  const title = [g ? g.beans || "Untitled beans" : "A brew", isFinite(b.rating) && b.rating != null ? `${b.rating}/10` : ""].filter(Boolean).join(" · ");
+  list.unshift({ id, kind, brewId, title, sub: `brew from ${fmtDay(b.date)}`, createdAt: Date.now() });
+  await env.BREWLOG.put(`shares:${email}`, JSON.stringify(list));
+  return { id, url: link(id) };
+}
+
+async function deleteShare(body, email, env) {
+  const id = String(body.id || "");
+  const list = await shareList(env, email);
+  const i = list.findIndex((s) => s.id === id);
+  if (i < 0) return { ok: true };
+  const s = await env.BREWLOG.get(`share:${id}`, "json");
+  if (s && s.owner === email) await env.BREWLOG.delete(`share:${id}`);
+  list.splice(i, 1);
+  await env.BREWLOG.put(`shares:${email}`, JSON.stringify(list));
+  return { ok: true };
+}
+
+// ----- dates (the owner is in New York, so "today" is New York's) -----
+function nyToday() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+function dayN(s) {
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return NaN;
+  const [y, m, d] = s.split("-").map(Number);
+  return Date.UTC(y, m - 1, d) / 864e5;
+}
+function fmtDay(s, withYear) {
+  if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return "";
+  const [y, m, d] = s.split("-").map(Number);
+  const opts = { month: "short", day: "numeric", timeZone: "UTC" };
+  if (withYear || y !== Number(nyToday().slice(0, 4))) opts.year = "numeric";
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", opts);
+}
+function daysOffRoast(bag, dateStr) {
+  const r = dayN(bag.roastDate), t = dayN(dateStr || nyToday());
+  if (isNaN(r) || isNaN(t)) return null;
+  let frozen = 0;
+  for (const f of bag.freezes || []) {
+    const s = Math.max(dayN(f.start), r), e = Math.min(f.end ? dayN(f.end) : t, t);
+    if (!isNaN(s) && !isNaN(e) && e > s) frozen += e - s;
+  }
+  return { total: t - r, frozen, adjusted: Math.max(0, t - r - frozen) };
+}
+const isFrozenBag = (g) => { const f = (g.freezes || []).at(-1); return !!(f && f.start && !f.end); };
+
+// ----- the public pages -----
+const H = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const mmss = (s) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "");
+const rnd = (v, d = 0) => Math.round(v * 10 ** d) / 10 ** d;
+function originOf(g) {
+  if (!g) return "";
+  const place = [g.origin, g.region].filter(Boolean).join(", ");
+  return [place, g.process, g.variety, g.producer, Number.isFinite(g.elevation) ? `${Math.round(g.elevation).toLocaleString("en-US")} masl` : "", g.decaf ? "Decaf" : ""].filter(Boolean).join(" · ");
+}
+function tasteWords(t) {
+  if (!t) return "";
+  const xs = t.x < -0.6 ? "Very sour" : t.x < -0.25 ? "Sour" : t.x > 0.6 ? "Very bitter" : t.x > 0.25 ? "Bitter" : "";
+  const ys = t.y < -0.6 ? "very weak" : t.y < -0.25 ? "weak" : t.y > 0.6 ? "very strong" : t.y > 0.25 ? "strong" : "";
+  if (!xs && !ys) return "Balanced";
+  if (!xs) return ys[0].toUpperCase() + ys.slice(1);
+  return ys ? `${xs} and ${ys}` : xs;
+}
+const RATE = [null, ["#E2E8F0", "#475569"], ["#E5E3D9", "#49515D"], ["#E8DFC3", "#4B4D52"], ["#EADAAC", "#4D4946"], ["#EDD695", "#4F453A"],
+  ["#F0D17F", "#52422F"], ["#F3CD68", "#543E23"], ["#F5C851", "#563A17"], ["#F8C43B", "#58360C"], ["#FBBF24", "#5A3200"]];
+
+const PAGE_CSS = `
+*{box-sizing:border-box}html,body{margin:0}
+body{background:#EDF1F5;color:#14161F;font:400 15px/1.5 "Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-.02em;color:#334155;margin-bottom:14px}
+.brand svg{width:22px;height:22px}
+h1{margin:0 0 4px;font-size:26px;font-weight:750;font-stretch:125%;letter-spacing:-.035em}
+.lede{margin:0 0 14px;font-size:13px;color:#64748B}
+.bag{position:relative;overflow:hidden;border-radius:12px;padding:14px 16px 18px;color:#fff;background:linear-gradient(135deg,#0F172A,#1E3A8A);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.bag::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.32);border-radius:10px;pointer-events:none;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
+.nm{font-size:19px;font-weight:750;font-stretch:112%;letter-spacing:-.02em;line-height:1.25}
+.rs{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-stretch:112%}
+.bag .sub,.bag .ln{color:#BFCBF5}
+.sub{font-size:12.5px;color:#64748B}
+.ln{font-size:13px;color:#64748B;margin-top:5px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.ch{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;white-space:nowrap}
+.bag .ch{background:#fff;color:#1E3A8A}
+.ch.fz,.bag .ch.fz{background:#6FA8FF;color:#101B3F}
+.score{display:flex;align-items:center;gap:12px;margin-top:12px}
+.rb{display:grid;place-items:center;min-width:52px;height:52px;padding:0 8px;border-radius:14px;font-size:30px;font-weight:600}
+.score span{font-weight:600}
+.card{background:#fff;border:1px solid #D5DCE6;border-radius:12px;margin-top:14px;overflow:hidden}
+.ch2{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#F6F8FB;border-bottom:1px solid #E2E8F0;font-size:12.5px;font-weight:650;letter-spacing:.03em;color:#334155}
+.ch2 i{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:#DBEAFE;color:#2563EB;font-style:normal}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;margin:0;padding:4px 14px 10px}
+dl div{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #EDEFF4;padding:7px 0;min-width:0}
+dt{font-size:12.5px;color:#64748B;flex:none;width:64px}dd{margin:0;font-size:14.5px;font-weight:500;min-width:0}
+.grp{background:#fff;border:1px solid #D5DCE6;border-radius:12px;overflow:hidden;box-shadow:inset 5px 0 0 0 #1E3A8A}
+.row{padding:10px 12px 10px 17px}.row+.row{border-top:1px solid #E7EBF1}
+.top{display:flex;gap:8px;align-items:flex-start}.top>div:first-child{flex:1;min-width:0}
+.top .chips{margin-top:2px;flex-direction:column;align-items:flex-end;flex:none}
+.nt{margin-top:6px;padding-left:9px;border-left:3px solid #E8912A;font-size:13px;font-style:italic}
+.bag .nt{border-left-color:#F0A94A}
+.now{margin-bottom:8px}
+.foot{margin-top:22px;text-align:center;font-size:12px;color:#94A3B8}
+.empty{padding:40px 10px;text-align:center;color:#64748B}
+@media (prefers-color-scheme:dark){
+  body{background:#04070D;color:#E8EAF2}.brand{color:#CBD5E1}
+  .bag{background:linear-gradient(135deg,#0B1222,#1E3A8A)}.bag::after{border-color:rgba(255,255,255,.5)}
+  .card,.grp{background:#070A11;border-color:#26324A}.grp{box-shadow:inset 5px 0 0 0 #2B4BB8}
+  .ch2{background:#0B101A;border-color:#1A2333;color:#CBD5E1}.ch2 i{background:#172554;color:#60A5FA}
+  dl div{border-color:#1A2333}.row+.row{border-color:#1E293B}
+  .ch{background:#172554;color:#93C5FD}
+}`;
+const LOGO = `<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#14161F"/><rect x="128" y="120" width="256" height="28" rx="14" fill="#fff"/><path d="M148 160 H364 L282 292 H230 Z" fill="#fff"/><path d="M256 332 L281.9 356.2 A38 38 0 1 1 230.1 356.2 Z" fill="#E8A21C"/></svg>`;
+
+function pageShell(title, body, status = 200) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>${H(title)} · Dialed</title><meta property="og:title" content="${H(title)}">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>${PAGE_CSS}</style></head><body><main><div class="brand">${LOGO}Dialed</div>${body}
+<p class="foot">Shared from Dialed, a pour-over brew log</p></main></body></html>`;
+  return new Response(html, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+}
+
+async function renderShare(id, env) {
+  const s = /^[A-Za-z0-9]{6,32}$/.test(id) ? await env.BREWLOG.get(`share:${id}`, "json") : null;
+  if (!s) return pageShell("Link turned off", `<div class="empty"><h1>This link isn't available</h1><p>It may have been turned off by the person who shared it.</p></div>`, 404);
+  return s.kind === "bags" ? renderBags(s, env) : renderBrew(s);
+}
+
+function renderBrew(s) {
+  const g = s.bag, b = s.brew || {};
+  const temp = Number.isFinite(b.tempF) ? (s.unit === "C" ? `${rnd(((b.tempF - 32) * 5) / 9 * 2) / 2}°C` : `${rnd(b.tempF, 1)}°F`) : "";
+  const ratio = b.dose > 0 && b.waterG > 0 ? `1:${rnd(b.waterG / b.dose, 1)}` : "";
+  const fact = (k, v) => (v === "" || v == null ? "" : `<div><dt>${H(k)}</dt><dd>${H(v)}</dd></div>`);
+  const r = Number.isFinite(b.rating) ? Math.round(b.rating) : null;
+  const col = r && RATE[r] ? RATE[r] : ["#E2E8F0", "#94A3B8"];
+  const name = g ? g.beans || "Untitled beans" : "A brew";
+  const chips = [g && g.days != null ? `${g.days} day${g.days === 1 ? "" : "s"} off roast` : "", g && g.roastType ? `${String(g.roastType).toLowerCase()} roast` : ""].filter(Boolean);
+  const body = `
+    <h1>How I brewed it</h1><p class="lede">${H(fmtDay(b.date, true))}</p>
+    <section class="bag">
+      <div class="nm">${H(name)}</div>
+      ${g && g.roaster ? `<div class="rs" style="color:#BFCBF5">${H(g.roaster)}</div>` : ""}
+      ${chips.length ? `<div class="chips">${chips.map((c) => `<span class="ch">${H(c)}</span>`).join("")}</div>` : ""}
+      ${originOf(g) ? `<div class="ln">${H(originOf(g))}</div>` : ""}
+      <div class="score"><span class="rb" style="background:${col[0]};color:${col[1]}">${r ?? "–"}</span>${r ? `<small style="color:#BFCBF5;font-weight:500">/10</small>` : ""}<span>${H(tasteWords(b.taste) || "")}</span></div>
+    </section>
+    <section class="card"><div class="ch2"><i><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3M7.5 14h9"/></svg></i>Recipe</div><dl>
+      ${fact("grind", [b.grind, b.grinder && `on ${b.grinder}`].filter(Boolean).join(" "))}
+      ${fact("coffee", Number.isFinite(b.dose) ? `${b.dose} g` : "")}
+      ${fact("water", Number.isFinite(b.waterG) ? `${b.waterG} g` : "")}
+      ${fact("ratio", ratio)}
+      ${fact("temp", temp)}
+      ${fact("bloom", [Number.isFinite(b.bloomG) && `${b.bloomG} g`, Number.isFinite(b.bloomS) && `${b.bloomS} s`].filter(Boolean).join(", "))}
+      ${fact("pours", b.pours)}
+      ${fact("brew time", mmss(b.timeS))}
+      ${fact("brewer", b.brewer)}
+      ${fact("filter", b.filter)}
+      ${fact("water type", b.waterType)}
+      ${fact("method", b.method)}
+    </dl></section>`;
+  return pageShell(`${name}${r ? ` · ${r}/10` : ""}`, body);
+}
+
+async function renderBags(s, env) {
+  const blob = (await env.BREWLOG.get(`user:${s.owner}`, "json")) || { records: {} };
+  const recs = Object.values(blob.records || {});
+  const brews = recs.filter((r) => r.type === "brew" && !r.deleted)
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (b.createdAt || 0) - (a.createdAt || 0));
+  const last = {};
+  brews.forEach((x) => { if (!(x.bagId in last)) last[x.bagId] = x; });
+  const order = (g) => { const l = last[g.id]; return l ? `${l.date || ""}|${String(l.createdAt || 0).padStart(15, "0")}` : ""; };
+  const bags = recs.filter((r) => r.type === "bag" && !r.deleted && !r.finished)
+    .sort((x, y) => order(y).localeCompare(order(x)) || String(y.roastDate || "").localeCompare(String(x.roastDate || "")));
+  const nowId = brews[0] && bags.some((g) => g.id === brews[0].bagId) ? brews[0].bagId : null;
+
+  const row = (g) => {
+    const dd = daysOffRoast(g);
+    const chips = [dd ? `<span class="ch">${dd.adjusted} day${dd.adjusted === 1 ? "" : "s"} off roast</span>` : "",
+      isFrozenBag(g) ? `<span class="ch fz">Frozen since ${H(fmtDay(g.freezes.at(-1).start))}</span>` : ""].join("");
+    const sub = [g.roaster ? `<span class="rs">${H(g.roaster)}</span>` : "", g.roastDate ? `<span style="white-space:nowrap">roasted ${H(fmtDay(g.roastDate))}</span>` : ""].filter(Boolean).join(" · ");
+    return `<div class="row"><div class="top"><div><div class="nm" style="font-size:16px">${H(g.beans || "Untitled beans")}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>
+      ${chips ? `<div class="chips">${chips}</div>` : ""}</div>
+      ${originOf(g) ? `<div class="ln">${H(originOf(g))}</div>` : ""}${g.notes ? `<div class="nt">${H(g.notes)}</div>` : ""}</div>`;
+  };
+  const now = bags.find((g) => g.id === nowId);
+  const rest = bags.filter((g) => g !== now);
+  const body = `<h1>On the shelf</h1><p class="lede">${bags.length} bag${bags.length === 1 ? "" : "s"} open right now</p>
+    ${now ? `<section class="bag now">${row(now).replace('class="row"', 'class="row" style="padding:0"')}</section>` : ""}
+    ${rest.length ? `<section class="grp">${rest.map(row).join("")}</section>` : ""}
+    ${bags.length ? "" : `<div class="empty">No bags open right now.</div>`}`;
+  return pageShell("On the shelf", body);
 }
 
 // ---------- Sign-up alerts ----------
