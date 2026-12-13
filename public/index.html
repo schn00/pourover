@@ -1315,6 +1315,7 @@ body[data-view="bags"] main{--rose-e:#B8707A;--rose-bg:#F8ECEE;--rose-t:#8A4651;
 .bsub{display:flex;min-width:0;font-size:12.5px;line-height:1.35;color:var(--label);white-space:nowrap}
 .bsub .brs{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .bsub .bdt,.bsub .bsep{flex:none}
+.brow:not(.open) .bsub .bsep,.brow:not(.open) .bsub .bdt:not(.solo){display:none}
 .brow.open .bsub .bsep{display:none}
 .brow.open .bsub .bdt{flex-basis:100%;letter-spacing:0}
 .brow.open .bhead{align-items:flex-start}
@@ -1377,6 +1378,14 @@ details.bdone[open]>summary .bchev{transform:none}
 .bandshare:focus-visible{outline:2px solid var(--accent);border-radius:6px}
 .bandshare svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 body[data-view="bags"] .bandright{align-items:center;gap:6px}
+.rxshare{all:unset;cursor:pointer;display:grid;place-items:center;width:32px;height:28px;margin:-4px 0 -4px auto;color:var(--label,var(--muted));opacity:.8}
+.rxshare:hover,.rxshare:focus-visible{opacity:1}
+.rxshare:focus-visible{outline:2px solid var(--accent);border-radius:6px}
+.rxshare svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body[data-view="brew"] .sect .rxshare+.chev{margin-left:2px}
+body[data-view="brew"] .saverow{flex-wrap:nowrap}
+body[data-view="brew"] .saverow .btn{white-space:nowrap;padding-left:12px;padding-right:12px}
+body[data-view="brew"] .saverow .btn.primary{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .bbest{all:unset;cursor:pointer;color:var(--accent);font-weight:600;white-space:nowrap}
 .bbest:focus-visible{outline:2px solid var(--accent);border-radius:3px}
 .bnow .bbest{color:#CFD9FF}
@@ -1392,6 +1401,27 @@ details.sharedlinks[open]>summary .chev{transform:rotate(180deg)}
 .shrow .tx span{font-size:12px;color:var(--muted)}
 .shrow button{all:unset;cursor:pointer;flex:none;font-size:13px;font-weight:600;color:var(--accent);padding:8px 2px}
 .shrow button.off{color:var(--warn)}
+
+/* smaller sort and filter bars on Bags and History */
+.bagbar{padding:2px 4px 2px 11px;min-height:36px}
+.bagbar>svg{width:14px;height:14px}
+.bsort{position:relative;flex:0 1 auto;gap:4px;min-height:32px}
+.bsort .bsv{font-size:13.5px;font-weight:600;color:var(--accent);white-space:nowrap}
+.bsort .chev{width:11px;height:11px;margin-left:0}
+.bsort select{position:absolute;inset:0;width:100%;height:100%;min-height:0;padding:0;opacity:0;font-size:16px}
+.bsort:focus-within{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.brev{position:relative;width:30px;height:30px;border-radius:8px;margin-left:auto}
+.brev::before{content:"";position:absolute;inset:-5px}
+.brev svg{width:14px;height:14px}
+body[data-view="history"] .hfilt{padding:2px 4px 2px 11px;min-height:36px}
+main .hfilt .hbag{position:relative;min-height:32px}
+main .hfilt .hbv{font-size:13.5px;font-weight:600;max-width:170px;padding-right:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main .hfilt .hbag select{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-width:none;padding:0;opacity:0;font-size:16px}
+main .hfilt .hbag .chev{width:11px;height:11px}
+main .hfilt .hbag:focus-within{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+main .hfilt .hstep{width:30px;height:32px}
+main .hfilt .hstep svg{width:14px;height:14px}
+main .hfilt .hmlabel{min-height:32px;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -2995,7 +3025,7 @@ function viewBrew(id) {
     <div class="srow knowrow">${a.notes.map((n) => `<p class="note">${esc(n)}</p>`).join("")}${bestLine}</div>` : ""}
 
     <details class="rx" id="rxBox" ${rxOpen ? "open" : ""}>
-      <summary><div class="sect srx"><span>recipe</span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></summary>
+      <summary><div class="sect srx"><span>recipe</span><button type="button" class="rxshare" id="shareBrew" aria-label="Share this brew" title="Share this brew">${SHARE_SVG}</button><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></summary>
     <div class="srow"><dl class="facts">
       ${fact("grind", [b.grind, b.grinder && `on ${b.grinder}`].filter(Boolean).join(" "))}
       ${fact("coffee", isNum(b.dose) ? b.dose + " g" : "")}
@@ -3015,17 +3045,16 @@ function viewBrew(id) {
 
     <div class="saverow">
       <button class="btn primary" type="button" data-go="log/again/${b.id}">Brew again with changes</button>
-      <button class="btn" type="button" id="shareBrew">Share</button>
       <button class="btn" type="button" data-go="log/edit/${b.id}">Edit</button>
       <button class="btn danger" id="delBrew" type="button">Delete</button>
     </div>`;
   const rxBox = $("#rxBox");
   if (rxBox) rxBox.addEventListener("toggle", () => { try { localStorage.setItem("dialed.rx", rxBox.open ? "1" : "0"); } catch {} });
-  $("#shareBrew").onclick = () => openShareSheet({
+  $("#shareBrew").onclick = (e) => { e.preventDefault(); e.stopPropagation(); openShareSheet({
     title: "Share this brew",
     blurb: "Shares the bag, your rating, how it tasted and the full recipe. Your tasting notes and the next-time advice stay private.",
     make: async () => { await syncFirst([b.id, b.bagId]); return shareApi("/api/share", { kind: "brew", brewId: b.id }); },
-  });
+  }); };
   $("#delBrew").onclick = (e) => {
     if (!armed(e.currentTarget, "Tap again to delete")) return;
     put({ ...b, deleted: true });
@@ -3088,7 +3117,7 @@ function viewHistory() {
 
   main.innerHTML = `
     <div class="hfilt">
-      <label class="hbag"><span class="sr">Filter by bag</span><select id="hBag"><option value="all">All bags</option>
+      <label class="hbag"><span class="sr">Filter by bag</span><span class="hbv">${esc(historyBag === "all" ? "All bags" : bagName(S.records[historyBag]))}</span><select id="hBag"><option value="all">All bags</option>
         ${bagsUsed.map((g) => `<option value="${g.id}" ${g.id === historyBag ? "selected" : ""}>${esc(bagName(g))}</option>`).join("")}</select>${CHEV}</label>
       <div class="hmonth">
         <button type="button" class="hstep" data-gm="${olderM || ""}" ${olderM ? "" : "disabled"} aria-label="Previous month">${ARROW("l")}</button>
@@ -3163,7 +3192,7 @@ function bagRowHtml(bag, kind) {
   const dd = kind === "done" ? null : daysOff(bag);
   const sub = (bag.roaster ? `<span class="brs">${esc(bag.roaster)}</span>` : "")
     + (bag.roaster && bag.roastDate ? `<span class="bsep">&nbsp;·&nbsp;</span>` : "")
-    + (bag.roastDate ? `<span class="bdt">roasted ${esc(fmtDate(bag.roastDate))}</span>` : "");
+    + (bag.roastDate ? `<span class="bdt${bag.roaster ? "" : " solo"}">roasted ${esc(fmtDate(bag.roastDate))}</span>` : "");
 
   let chips = "";
   if (kind === "done") {
@@ -3203,9 +3232,9 @@ function bagRowHtml(bag, kind) {
     </button>
     <div class="bbody" id="bb-${bag.id}"${open ? "" : " hidden"}>
       ${origin || icons ? `<div class="bln">${esc(origin)}${icons}</div>` : ""}
+      <div class="bmeta">${meta.filter(Boolean).map(esc).join(" · ")}${best ? ` · <button type="button" class="bbest" data-best="${best.id}" data-bestbag="${bag.id}">best ${best.rating}/10 ›</button>` : ""}</div>
       ${bag.notes ? `<div class="bnotes">${esc(bag.notes)}</div>` : ""}
       ${bag.brewNotes ? `<div class="roastguide" id="guide-${bag.id}" hidden>${esc(bag.brewNotes)}</div>` : ""}
-      <div class="bmeta">${meta.filter(Boolean).map(esc).join(" · ")}${best ? ` · <button type="button" class="bbest" data-best="${best.id}" data-bestbag="${bag.id}">best ${best.rating}/10 ›</button>` : ""}</div>
       ${freezer.length ? `<div class="bmeta">${onChip ? "Earlier in the freezer" : "In the freezer"}: ${freezer.join("; ")}</div>` : ""}
       <div class="bacts">${acts}</div>
     </div></div>`;
@@ -3265,7 +3294,7 @@ function viewBags() {
   main.innerHTML = active.length ? `
     <div class="bagbar">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>
-      <label class="bsort"><span>Sort</span><select id="bagSort" aria-label="Sort bags">${BAG_SORTS.map(([k, l]) => `<option value="${k}" ${k === sort ? "selected" : ""}>${l}</option>`).join("")}</select>${CHEV}</label>
+      <label class="bsort"><span class="bsv">${BAG_SORTS.find(([k]) => k === sort)[1]}</span>${CHEV}<select id="bagSort" aria-label="Sort bags">${BAG_SORTS.map(([k, l]) => `<option value="${k}" ${k === sort ? "selected" : ""}>${l}</option>`).join("")}</select></label>
       <button type="button" class="brev" id="bagRev" aria-pressed="${rev}" aria-label="Reverse the order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
     </div>
     <div class="bfilt" role="group" aria-label="Filter bags">${chips.map(([k, l]) => `<button type="button" class="bfc" data-bf="${esc(k)}" aria-pressed="${k === bagFilter}">${esc(l)}</button>`).join("")}</div>
@@ -3895,7 +3924,7 @@ function toast(msg) {
 }
 
 // ---------- Sharing: brew snapshots and the live bag list ----------
-const SHARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+const SHARE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.4 10.8l7.2-3.6M8.4 13.2l7.2 3.6"/></svg>';
 async function shareApi(path, body) {
   const opts = body === undefined ? { credentials: "same-origin", cache: "no-store" }
     : { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) };
