@@ -1315,7 +1315,7 @@ body[data-view="bags"] main{--rose-e:#B8707A;--rose-bg:#F8ECEE;--rose-t:#8A4651;
 .bsub{display:flex;min-width:0;font-size:12.5px;line-height:1.35;color:var(--label);white-space:nowrap}
 .bsub .brs{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .bsub .bdt,.bsub .bsep{flex:none}
-.brow:not(.open) .bsub .bsep,.brow:not(.open) .bsub .bdt:not(.solo){display:none}
+.brow:not(.open) .bsub .bdt:not(.solo) .bword{display:none}
 .brow.open .bsub .bsep{display:none}
 .brow.open .bsub .bdt{flex-basis:100%;letter-spacing:0}
 .brow.open .bhead{align-items:flex-start}
@@ -3192,7 +3192,7 @@ function bagRowHtml(bag, kind) {
   const dd = kind === "done" ? null : daysOff(bag);
   const sub = (bag.roaster ? `<span class="brs">${esc(bag.roaster)}</span>` : "")
     + (bag.roaster && bag.roastDate ? `<span class="bsep">&nbsp;·&nbsp;</span>` : "")
-    + (bag.roastDate ? `<span class="bdt${bag.roaster ? "" : " solo"}">roasted ${esc(fmtDate(bag.roastDate))}</span>` : "");
+    + (bag.roastDate ? `<span class="bdt${bag.roaster ? "" : " solo"}"><span class="bword">roasted </span>${esc(fmtDate(bag.roastDate))}</span>` : "");
 
   let chips = "";
   if (kind === "done") {
