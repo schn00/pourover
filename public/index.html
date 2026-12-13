@@ -1312,11 +1312,20 @@ body[data-view="bags"] main{--rose-e:#B8707A;--rose-bg:#F8ECEE;--rose-t:#8A4651;
 .bhead:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .bl{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .bnm{font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
-.bsub{font-size:12.5px;line-height:1.35;color:var(--label)}
-.bsub>span{white-space:nowrap}
+.bsub{display:flex;min-width:0;font-size:12.5px;line-height:1.35;color:var(--label);white-space:nowrap}
+.bsub .brs{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bsub .bdt,.bsub .bsep{flex:none}
+.brow.open .bsub .bsep{display:none}
+.brow.open .bsub .bdt{flex-basis:100%;letter-spacing:0}
+.brow.open .bhead{align-items:flex-start}
+.brow.open .bnm{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.brow.open .bsub{flex-wrap:wrap;white-space:normal}
+.brow.open .bsub .brs{overflow:visible;overflow-wrap:anywhere}
+.brow.open .bsub .bdt{white-space:nowrap}
+.brow.open .bchev{margin-top:3px}
 .brs{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-stretch:112%}
-.brt{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none;max-width:52%}
-.bch{font-size:12px;font-weight:600;line-height:1.3;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);white-space:nowrap}
+.brt{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:0 1 auto;min-width:0;max-width:45%}
+.bch{font-size:12px;font-weight:600;line-height:1.3;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .bch.fz{background:#6FA8FF;color:#101B3F}
 .bch.th{background:var(--soft);color:var(--label)}
 .bch.fin{background:var(--rose-bg);color:var(--rose-t)}
@@ -2999,9 +3008,6 @@ function viewBrew(id) {
       ${fact("pours", b.pours)}
       ${fact("brew time", mmss(b.timeS))}
       ${fact("filter", b.filter)}
-      ${fact("process", bag?.process)}
-      ${fact("origin", bag ? [bag.origin, bag.region].filter(Boolean).join(", ") : "")}
-      ${fact("variety", bag?.variety)}
       ${fact("method", b.method)}
     </dl>
     ${b.notes ? `<div class="beannotes" style="margin-top:10px">${esc(b.notes)}</div>` : ""}</div>
@@ -3155,7 +3161,9 @@ function bagRowHtml(bag, kind) {
   // Best brew: highest rating, newest on a tie (mine runs newest first).
   const best = mine.filter((b) => isNum(b.rating)).reduce((a, b) => (!a || b.rating > a.rating ? b : a), null);
   const dd = kind === "done" ? null : daysOff(bag);
-  const sub = [bag.roaster ? `<span class="brs">${esc(bag.roaster)}</span>` : "", bag.roastDate ? `<span>roasted ${esc(fmtDate(bag.roastDate))}</span>` : ""].filter(Boolean).join(" · ");
+  const sub = (bag.roaster ? `<span class="brs">${esc(bag.roaster)}</span>` : "")
+    + (bag.roaster && bag.roastDate ? `<span class="bsep">&nbsp;·&nbsp;</span>` : "")
+    + (bag.roastDate ? `<span class="bdt">roasted ${esc(fmtDate(bag.roastDate))}</span>` : "");
 
   let chips = "";
   if (kind === "done") {
@@ -3175,7 +3183,10 @@ function bagRowHtml(bag, kind) {
     const fd = bagFinishDate(bag), a = dayNum(bag.roastDate), b = dayNum(fd);
     if (!isNaN(a) && !isNaN(b) && b >= a) meta.push(`lasted ${plural(b - a, "day")}`);
   } else if (dd && dd.frozen) meta.push(`${dd.total} days since roast, ${dd.frozen} frozen`);
-  const freezer = (bag.freezes || []).filter((f) => f.start).slice().reverse()
+  // The chip already shows the latest period while it's frozen, or for a week after a thaw.
+  const periods = (bag.freezes || []).filter((f) => f.start);
+  const onChip = kind !== "done" && periods.length && (isFrozen(bag) || lastThaw(bag)) ? 1 : 0;
+  const freezer = periods.slice(0, periods.length - onChip).reverse()
     .map((f) => `${esc(fmtDate(f.start))} → ${f.end ? esc(fmtDate(f.end)) : "still frozen"}`);
 
   const acts = kind === "done"
@@ -3195,7 +3206,7 @@ function bagRowHtml(bag, kind) {
       ${bag.notes ? `<div class="bnotes">${esc(bag.notes)}</div>` : ""}
       ${bag.brewNotes ? `<div class="roastguide" id="guide-${bag.id}" hidden>${esc(bag.brewNotes)}</div>` : ""}
       <div class="bmeta">${meta.filter(Boolean).map(esc).join(" · ")}${best ? ` · <button type="button" class="bbest" data-best="${best.id}" data-bestbag="${bag.id}">best ${best.rating}/10 ›</button>` : ""}</div>
-      ${freezer.length ? `<div class="bmeta">Freezer: ${freezer.join("; ")}</div>` : ""}
+      ${freezer.length ? `<div class="bmeta">${onChip ? "Earlier in the freezer" : "In the freezer"}: ${freezer.join("; ")}</div>` : ""}
       <div class="bacts">${acts}</div>
     </div></div>`;
 }
