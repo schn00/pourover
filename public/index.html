@@ -1422,6 +1422,89 @@ main .hfilt .hbag:focus-within{outline:2px solid var(--accent);outline-offset:3p
 main .hfilt .hstep{width:30px;height:32px}
 main .hfilt .hstep svg{width:14px;height:14px}
 main .hfilt .hmlabel{min-height:32px;font-size:13.5px}
+
+/* ===== Log page, condensed ===== */
+.brow:not(.open) .brtype{display:none}
+body[data-view="log"] .band .banddate.lbd{position:relative;display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:6px 0;font-size:13.5px;font-weight:600;color:var(--accent);cursor:pointer}
+body[data-view="log"] .band .banddate.lbd svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+body[data-view="log"] .band .banddate.lbd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+body[data-view="log"] .band .banddate.lbd:focus-within{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+#brewForm .lbag{padding:10px 14px 12px;margin:4px 0 0}
+#brewForm .lbag .procwm{top:auto;bottom:4px;right:18px;transform:none;width:62px;height:62px}
+#brewForm .lbag .bhead{padding:0;min-height:0;gap:8px}
+#brewForm .lbag .bhead:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+#brewForm .lbag .bnm{color:#fff;font-size:17px}
+#brewForm .lbag .bsub,#brewForm .lbag .bln,#brewForm .lbag .bmeta{color:#BFCBF5}
+#brewForm .lbag .bchev{stroke:#BFCBF5}
+#brewForm .lbag .bch{background:#fff;color:#1E3A8A}
+#brewForm .lbag .bch.fz{background:#6FA8FF;color:#101B3F}
+#brewForm .lbag .bch.th{background:rgba(255,255,255,.16);color:#fff}
+#brewForm .lbag .bln{margin-top:6px}
+#brewForm .lbag .bnotes{color:#fff;border-left-color:#F0A94A;margin-top:6px}
+#brewForm .lbag:not(.open) .bln,#brewForm .lbag:not(.open) .bnotes{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#brewForm .lbag:not(.open) .bnotes{margin-right:78px}
+#brewForm .lbag .roastguide{background:rgba(255,255,255,.1);color:#E9EDFF;border-left-color:#F0A94A}
+#brewForm .lbag .bagicon.on{color:#F0A94A}
+#brewForm .lbag .lbacts{margin-top:10px;align-items:center}
+#brewForm .lbag .lbacts[hidden]{display:none}
+#brewForm .lbag .lbacts [hidden]{display:none}
+#brewForm .lbag .linkbtn,#brewForm .lbag .lbchange span{color:#CFD9FF}
+#brewForm .lbchange{position:relative;display:inline-flex;cursor:pointer}
+#brewForm .lbchange span{font-size:13.5px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:1px}
+#brewForm .lbchange select.sbag{position:absolute;inset:-6px 0;width:100%;height:calc(100% + 12px);opacity:0;font-size:16px;padding:0;cursor:pointer}
+#brewForm .lbchange:focus-within{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+
+.spstrip{margin:2px 0 0}
+.spstrip[hidden]{display:none}
+.sptop{display:flex;align-items:center;gap:6px;padding:0 2px 0 6px}
+.sphead{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;gap:6px;min-height:36px;font-size:12.5px;color:var(--label,var(--muted))}
+.sphead:focus-visible,.spuse:focus-visible{outline:2px solid var(--accent);border-radius:4px}
+.sphead svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sphead b{flex:none;font-weight:650;color:var(--ink)}
+.sphead .spv{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spuse{all:unset;cursor:pointer;flex:none;font-size:12.5px;font-weight:650;color:var(--accent);padding:9px 4px}
+.spbody{background:var(--card,var(--surface));border:1px solid var(--cardline,var(--line));border-radius:12px;padding:10px 12px 12px;margin-bottom:2px}
+.spbody[hidden]{display:none}
+.spsrc{display:inline-block;font-size:12px;font-weight:600;line-height:1.35;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text,var(--accent));margin-bottom:4px}
+.sprow{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;padding:6px 0;border-top:1px solid var(--hair)}
+.sprow b{font-weight:600;flex:none}
+.sprow span{color:var(--label,var(--muted));text-align:right}
+.sprow span i{font-style:normal;margin-left:6px;font-size:12px}
+.sprow.chg span{color:var(--accent);font-weight:650}
+.spwhy{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--label,var(--muted))}
+.spapply{width:100%;margin-top:10px;border-radius:10px}
+
+#brewForm .lsec{margin-top:8px}
+#brewForm .rsec .lsh,#brewForm .tsec .lsh,#brewForm .gsh{padding:5px 12px}
+#brewForm .alink{all:unset;cursor:pointer;margin-left:auto;display:inline-flex;align-items:center;gap:3px;max-width:60%;font-size:12.5px;font-weight:650;letter-spacing:0;color:var(--accent);padding:3px 0}
+#brewForm .alink span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#brewForm .alink svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+#brewForm .alink.on svg{transform:rotate(180deg)}
+#brewForm .alink:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+#brewForm .along>summary.bachip{display:none}
+#brewForm .along:not([open]){display:none!important}
+#brewForm .along{margin:0 12px 10px}
+#brewForm .along .alongbody{padding-top:8px}
+#brewForm .rgrid{padding:8px 12px 8px;gap:5px 8px}
+#brewForm .rgrid .bc,#brewForm .rgrid .bc.isempty,#brewForm .rgrid .bc.bloom{padding:4px 9px}
+#brewForm .rgrid .val input{font-size:20px}
+#brewForm .rgrid .rbig .val input{font-size:30px}
+#brewForm .rgrid .rbig .val i{font-size:13px}
+#brewForm .rgrid .bval input{font-size:19px}
+#brewForm .rgrid .rmc{min-width:0}
+#brewForm .rgrid .rmc .num{display:flex;flex-direction:column;min-width:0}
+#brewForm .rgrid .rmc input{all:unset;box-sizing:border-box;width:100%;min-width:0;font-size:16px;font-weight:500;line-height:1.5;color:var(--ink);text-overflow:ellipsis}
+#brewForm .rgrid .rmc input::placeholder{color:var(--ghost)}
+#brewForm .gline{min-height:40px}
+#brewForm .trate{padding:8px 14px 2px;grid-template-columns:74px minmax(0,1fr)}
+#brewForm .rbignum{font-size:30px}
+#brewForm .rbignum small{font-size:13px}
+#brewForm .tpair{grid-template-columns:108px minmax(0,1fr);padding:8px 14px 10px}
+#brewForm .tnotes .snotes{min-height:52px}
+#brewForm .tcomp .tastesaid{font-size:12px;margin-top:3px}
+body[data-view="log"] .saverow{margin-top:8px}
+#brewForm .saverow .btn.primary{min-height:46px}
 </style>
 </head>
 <body>
@@ -1740,6 +1823,123 @@ function advise(b) {
 }
 
 // =====================================================================
+// Starting point: a recipe to begin with, the next thing to try, or the best so far
+// =====================================================================
+let logBagOpen = false;
+function procFamily(p) {
+  const t = String(p || "").toLowerCase();
+  if (!t) return "";
+  if (/anaer|carbonic|ferment|thermal|experimental|infus/.test(t)) return "anaerobic";
+  if (/natural|dry/.test(t)) return "natural";
+  if (/honey|pulped/.test(t)) return "honey";
+  if (/wash|wet/.test(t)) return "washed";
+  return "";
+}
+function beanTypeLabel(bag, withProc = true) {
+  const fam = withProc ? procFamily(bag?.process) : "", rt = bag?.roastType ? String(bag.roastType).toLowerCase() + " roast" : "";
+  return [fam, rt].filter(Boolean).join(" ");
+}
+const median = (a) => { const x = [...a].sort((p, q) => p - q), m = x.length >> 1; return x.length ? (x.length % 2 ? x[m] : (x[m - 1] + x[m]) / 2) : null; };
+// Your usual grind for this roast type, in your own grinder's numbers.
+function usualGrind(bag) {
+  const nums = (list) => list.map((b) => numGrind(b.grind)).filter((g) => g != null);
+  const same = bag?.roastType ? nums(brews().filter((b) => S.records[b.bagId]?.roastType === bag.roastType)) : [];
+  if (same.length >= 2) { const m = median(same); return { v: Number.isInteger(m) ? m : round(m, 1), note: `your usual for ${String(bag.roastType).toLowerCase()} roasts` }; }
+  const all = nums(brews());
+  if (all.length) { const m = median(all); return { v: Number.isInteger(m) ? m : round(m, 1), note: "your usual" }; }
+  return null;
+}
+// Pull the numbers out of a roaster's one-line recipe ("15 g coffee, 250 g water, 205°F, 3:00").
+function parseRecipeText(text) {
+  const t = String(text || ""), out = {};
+  const grams = [...t.matchAll(/(\d+(?:\.\d+)?)\s*(g|grams?|ml)\b/gi)].map((m) => Number(m[1]));
+  const dose = grams.find((g) => g >= 8 && g <= 45), water = grams.find((g) => g >= 100 && g <= 1200);
+  if (dose) out.dose = dose;
+  if (water) out.waterG = water;
+  const rm = t.match(/\b1\s*:\s*(\d+(?:\.\d+)?)/);
+  if (rm && out.dose && !out.waterG) out.waterG = Math.round((out.dose * Number(rm[1])) / 5) * 5;
+  const tm = t.match(/(\d{2,3}(?:\.\d)?)\s*°?\s*(F|C)\b/i) || t.match(/(\d{2,3})\s*°/);
+  if (tm) { const n = Number(tm[1]), c = tm[2] ? /c/i.test(tm[2]) : n <= 100; const f = c ? cToF(n) : n; if (f >= 170 && f <= 212) out.tempF = Math.round(f); }
+  return out;
+}
+const GUIDE = { "light": [205, 16.5], "medium-light": [203, 16.5], "medium": [200, 16], "medium-dark": [195, 15.5], "dark": [190, 15] };
+function guideFor(bag) {
+  const rt = String(bag?.roastType || "").toLowerCase(), fam = procFamily(bag?.process);
+  if (!GUIDE[rt] && !fam && !bag?.decaf) return null;
+  let [temp, rat] = GUIDE[rt] || [202, 16];
+  const why = [];
+  if (rt === "light" || rt === "medium-light") why.push("lighter roasts are dense, so brew hot and on the finer side");
+  else if (rt === "medium-dark" || rt === "dark") why.push("darker roasts extract easily, so brew cooler and a little coarser");
+  else if (rt === "medium") why.push("medium roasts do well in the middle: around 200°F and 1:16");
+  if (fam === "natural" || fam === "anaerobic") { temp -= 3; why.push(`${fam} coffees turn boozy or harsh when pushed, so go a few degrees cooler and pour gently`); }
+  if (bag?.decaf) { temp -= 3; why.push("decaf extracts fast, so go a little cooler"); }
+  return { temp, rat, why };
+}
+function startPoint(bag, date) {
+  const mine = brews().filter((b) => b.bagId === bag.id);
+  const pickVals = (b) => ({ dose: b.dose, waterG: b.waterG, tempF: b.tempF, grind: b.grind, bloomG: b.bloomG, bloomS: b.bloomS, pours: b.pours, method: b.method });
+  const sumOf = (v) => [isNum(v.dose) && isNum(v.waterG) ? `${v.dose} g → ${v.waterG} g` : "", tempStr(v.tempF), v.grind != null && v.grind !== "" ? `grind ${v.grind}` : ""].filter(Boolean).join(" · ");
+  const bestOf = (list) => list.filter((b) => isNum(b.rating)).reduce((a, b) => (!a || b.rating > a.rating ? b : a), null);
+
+  if (mine.length) {
+    const last = mine[0], t = last.taste, best = bestOf(mine);
+    const bestSoFar = () => (best ? { label: "Best so far", own: true, setGrind: true, vals: pickVals(best), summary: `${best.rating}/10 · ${sumOf(pickVals(best))}`,
+      src: `Your best cup of this bag, ${fmtDate(best.date)}`, why: "Repeat it, or change one thing at a time so you know what made the difference." } : null);
+    if (!t) return bestSoFar();
+    const ax = Math.abs(t.x), ay = Math.abs(t.y);
+    const ext = t.x < -0.25 ? "under" : t.x > 0.25 ? "over" : null, str = t.y < -0.25 ? "weak" : t.y > 0.25 ? "strong" : null;
+    if (!ext && !str) return bestSoFar();
+    const first = ax >= ay ? ext || str : str || ext;
+    const vals = pickVals(last), word = { under: "sour", over: "bitter", weak: "weak", strong: "strong" }[first];
+    let change = "", changed = "", why = "";
+    if (first === "under" || first === "over") {
+      const g = grindTarget(last, first === "under" ? "finer" : "coarser", ax > 0.6);
+      why = first === "under" ? "Sour usually means the water pulled out too little. A finer grind extracts more." : "Bitter usually means the water pulled out too much. A coarser grind extracts less.";
+      if (g) { vals.grind = g.to; change = `grind ${g.from} → ${g.to}`; changed = "grind"; }
+      else if (isNum(last.tempF)) {
+        const to = first === "under" ? Math.min(last.tempF + 5, 208) : Math.max(last.tempF - 5, 190);
+        if (to !== last.tempF) { vals.tempF = to; change = `temp ${tempStr(last.tempF)} → ${tempStr(to)}`; changed = "tempF"; why = first === "under" ? "Hotter water extracts more." : "Cooler water extracts less."; }
+      }
+      if (!change) change = first === "under" ? "grind finer" : "grind coarser";
+    } else {
+      const r = ratio(last), delta = ay > 0.6 ? 1.5 : 1;
+      why = first === "weak" ? "A weak or thin cup usually means too little coffee for the water." : "A heavy, intense cup is more concentrated than it needs to be.";
+      if (r && first === "weak") { const dose = round((last.waterG / Math.max(12, r - delta)) * 2) / 2; vals.dose = dose; change = `coffee ${last.dose} → ${dose} g`; changed = "dose"; }
+      else if (r && first === "strong") { const water = round((last.dose * Math.min(20, r + delta)) / 5) * 5; vals.waterG = water; change = `water ${last.waterG} → ${water} g`; changed = "dose"; }
+      else change = first === "weak" ? "use more coffee" : "use more water";
+    }
+    return { label: "Next try", own: true, setGrind: true, vals, changed, summary: `last cup ${word} · ${change}`,
+      src: `From your last cup of this bag, ${fmtDate(last.date)}${isNum(last.rating) ? ` (${last.rating}/10)` : ""}`, why };
+  }
+
+  // First brew of this bag: your own best of similar beans, then the roaster, then the guide.
+  const fam = procFamily(bag.process), rt = bag.roastType;
+  const rated = brews().filter((b) => isNum(b.rating) && S.records[b.bagId]);
+  let pool = fam && rt ? rated.filter((b) => { const g = S.records[b.bagId]; return g.roastType === rt && procFamily(g.process) === fam; }) : [], label = beanTypeLabel(bag);
+  if (pool.length < 3) { pool = rt ? rated.filter((b) => S.records[b.bagId].roastType === rt) : []; label = beanTypeLabel(bag, false); }
+  const top = pool.length >= 3 ? bestOf(pool) : null;
+  if (top && top.rating >= 7) {
+    return { label: "Starting point", own: true, setGrind: true, vals: pickVals(top), summary: sumOf(pickVals(top)),
+      src: `Your best ${label} brew: ${top.rating}/10, ${S.records[top.bagId].beans || "another bag"}`, why: `Based on your ${pool.length} rated ${label} brews.` };
+  }
+  const ug = usualGrind(bag), guide = guideFor(bag), dd = daysOff(bag, date);
+  const fresh = dd && dd.adjusted < 7 ? " At only " + plural(dd.adjusted, "day") + " off roast, give it a longer bloom." : "";
+  const usualDose = median(brews().map((b) => b.dose).filter(isNum)) || 15;
+  const parsed = parseRecipeText(bag.brewNotes);
+  if (isNum(parsed.dose) && isNum(parsed.waterG) || isNum(parsed.tempF)) {
+    const vals = { ...parsed, grind: ug?.v };
+    if (!isNum(vals.tempF) && guide) vals.tempF = guide.temp;
+    return { label: "Starting point", own: false, setGrind: false, vals, summary: sumOf(vals), grindNote: ug?.note,
+      src: "From the roaster's recipe", why: (guide?.why.length ? `Guide: ${guide.why.join("; ")}.` : "") + fresh };
+  }
+  if (!guide) return null;
+  const dose = round(usualDose * 2) / 2;
+  const vals = { dose, waterG: Math.round((dose * guide.rat) / 5) * 5, tempF: guide.temp, grind: ug?.v, bloomG: Math.round(dose * 3), bloomS: fresh ? 60 : 45 };
+  return { label: "Starting point", own: false, setGrind: false, vals, summary: sumOf(vals), grindNote: ug?.note,
+    src: `Brewing guide for ${beanTypeLabel(bag) || "these beans"}`, why: `${guide.why.join("; ")}.`.replace(/^./, (c) => c.toUpperCase()) + fresh };
+}
+
+// =====================================================================
 // Sync
 // =====================================================================
 let syncTimer = null, syncing = false, syncAgain = false, healTries = 0;
@@ -1995,21 +2195,23 @@ function viewLog(mode, id) {
   const v = (x) => (x == null ? "" : esc(x));
 
   setBand(editing ? "Edit brew" : "Log a brew",
-    `<label class="banddate"><input type="date" data-k="date" value="${v(d.date)}" aria-label="Brew date"></label>`, true);
+    `<label class="banddate lbd"><span id="lbDate">${esc(fmtDate(d.date))}</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><input type="date" data-k="date" value="${v(d.date)}" aria-label="Brew date"></label>`, true);
 
   main.innerHTML = `
   <div id="brewForm">
-    <section class="bagcard">
+    <section class="bagcard lbag brow${logBagOpen ? " open" : ""}" id="lbag">
       <svg class="procwm" id="procWm" viewBox="0 0 64 64" aria-hidden="true"></svg>
-      <div class="bagpick"><select class="sbag" data-k="bagId" id="bagSel" aria-label="Bag">${bagOptions(d.bagId)}</select>${CHEV}</div>
-      <div class="beanmeta" id="roastInfo"></div>
-      <div id="bagMeta"></div>
-      <div class="bagacts" id="bagActs"></div>
-      <div class="roastguide" id="roastGuide" hidden></div>
+      <button type="button" class="bhead" id="lbHead" aria-expanded="${logBagOpen}" aria-controls="lbBody"></button>
+      <div id="lbBody"></div>
+      <div class="bacts lbacts" id="lbActs"${logBagOpen ? "" : " hidden"}>
+        <label class="lbchange"><span>Change bag</span><select class="sbag" data-k="bagId" id="bagSel" aria-label="Bag">${bagOptions(d.bagId)}</select></label>
+        <button type="button" class="linkbtn" id="thawNow" hidden>Mark thawed today</button>
+      </div>
     </section>
+    <div class="spstrip" id="spStrip" hidden></div>
 
     <section class="lsec rsec">
-      <div class="lsh"><span class="lib r"><svg class="lsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3M7.5 14h9"/></svg></span><span>recipe</span></div>
+      <div class="lsh"><span class="lib r"><svg class="lsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3M7.5 14h9"/></svg></span><span>recipe</span><button type="button" class="alink" id="alongLink" aria-expanded="false" aria-controls="along"><span id="baWhat">Brew along</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
       <div class="board rgrid">
         <div class="bc rc rbig rcof"><div class="num"><span class="nlab">coffee</span><span class="val">
           <input data-k="dose" data-r data-t="num" inputmode="decimal" size="4" value="${v(d.dose)}" placeholder="15" aria-label="Coffee in grams"><i>g</i></span></div>
@@ -2031,11 +2233,10 @@ function viewLog(mode, id) {
           <button type="button" class="nobloom" id="noBloom" hidden>no bloom</button></div></div>
         <div class="bc rc"><div class="num"><span class="nlab">pours</span><span class="val">
           <input data-k="pours" data-r data-t="num" inputmode="numeric" size="3" value="${v(d.pours)}" placeholder="3" aria-label="Pours"></span></div></div>
-        <div class="rc rgap" aria-hidden="true"></div>
+        <div class="bc rc rmc"><label class="num"><span class="nlab">method</span><input data-k="method" data-r list="dl-method" value="${v(d.method)}" placeholder="Center pours" aria-label="Method"></label></div>
       </div>
-      <label class="rmeth"><span>method</span><input data-k="method" data-r list="dl-method" value="${v(d.method)}" placeholder="Center pours"></label>
       <details class="along" id="along">
-        <summary class="bachip"><span class="alab">Brew along</span><span class="bawhat" id="baWhat">recipes</span><svg class="bachev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
+        <summary class="bachip"><span class="alab">Brew along</span><svg class="bachev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
         <div class="alongbody">
           <div class="alongpick" id="alongPick">
             <label class="brewrow"><span>brewer</span><select id="brewerPick" aria-label="Brewer"></select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
@@ -2133,23 +2334,86 @@ function viewLog(mode, id) {
 
   const updRoast = () => {
     const bag = S.records[field("bagId").value];
-    const el = $("#roastInfo");
-    if (!bag) { el.innerHTML = ""; $("#bagMeta").innerHTML = ""; return; }
-    const dd = daysOff(bag, field("date").value);
-    let h = dd ? `<span class="chip">${dd.adjusted} day${dd.adjusted === 1 ? "" : "s"} off roast</span>` : `<span>add a roast date to track freshness</span>`;
-    if (dd && dd.frozen) h += `<span>${dd.total} since roast, ${dd.frozen} frozen</span>`;
-    if (bag.roastType) h += `<span>${esc(String(bag.roastType).toLowerCase())} roast</span>`;
-    if (isFrozen(bag)) h += `<span class="chip frozen">Frozen</span><button type="button" class="thaw" id="thawNow">Mark thawed today</button>`;
-    el.innerHTML = h;
-    // Provenance and the roaster's tasting notes: reference, so quieter than the chips.
-    const prov = $("#bagMeta");
-    const line = originLine(bag);
-    prov.innerHTML = (line ? `<div class="beanline">${esc(line)}</div>` : "")
-      + (bag.notes ? `<div class="beannotes">${esc(bag.notes)}</div>` : "");
+    const card = $("#lbag"), head = $("#lbHead"), body = $("#lbBody");
+    $("#lbDate").textContent = fmtDate(field("date").value) || "Set date";
+    card.classList.toggle("open", logBagOpen);
+    head.setAttribute("aria-expanded", String(logBagOpen));
+    $("#lbActs").hidden = !logBagOpen;
     const tb = $("#thawNow");
-    if (tb) tb.onclick = () => { thaw(bag); updRoast(); };
-    if (typeof paintBagExtras === "function") paintBagExtras();
+    if (!bag) { head.innerHTML = `<span class="bl"><span class="bnm">Pick a bag</span></span>${BAG_CHEV}`; body.innerHTML = ""; tb.hidden = true; paintStart(); return; }
+    const dd = daysOff(bag, field("date").value);
+    const rtype = bag.roastType ? String(bag.roastType).toLowerCase() : "";
+    const sub = (bag.roaster ? `<span class="brs">${esc(bag.roaster)}</span>` : "")
+      + (bag.roaster && bag.roastDate ? `<span class="bsep">&nbsp;·&nbsp;</span>` : "")
+      + (bag.roastDate ? `<span class="bdt${bag.roaster ? "" : " solo"}"><span class="bword">roasted </span>${esc(fmtDate(bag.roastDate))}${rtype ? `<span class="brtype"> · ${esc(rtype)}</span>` : ""}</span>`
+        : rtype ? `<span class="bdt brtype">${esc(rtype)}</span>` : "");
+    let chips = dd ? `<span class="bch">${plural(dd.adjusted, "day")} off roast</span>` : "";
+    if (isFrozen(bag)) chips += `<span class="bch fz">Frozen since ${esc(fmtDate(bag.freezes.at(-1).start))}</span>`;
+    else { const t = lastThaw(bag); if (t) chips += `<span class="bch th">Thawed ${esc(fmtDate(t))}</span>`; }
+    head.innerHTML = `<span class="bl"><span class="bnm">${esc(bag.beans || "Untitled beans")}</span>${sub ? `<span class="bsub">${sub}</span>` : ""}</span><span class="brt">${chips}</span>${BAG_CHEV}`;
+
+    const mine = brews().filter((b) => b.bagId === bag.id);
+    const best = mine.filter((b) => isNum(b.rating)).reduce((a, b) => (!a || b.rating > a.rating ? b : a), null);
+    const meta = [plural(mine.length, "brew")];
+    if (best) meta.push(`best ${best.rating}/10`);
+    if (dd && dd.frozen) meta.push(`${dd.total} days since roast, ${dd.frozen} frozen`);
+    if (!bag.roastDate) meta.push("add a roast date to track freshness");
+    const periods = (bag.freezes || []).filter((f) => f.start);
+    const onChip = periods.length && (isFrozen(bag) || lastThaw(bag)) ? 1 : 0;
+    const freezer = periods.slice(0, periods.length - onChip).reverse().map((f) => `${esc(fmtDate(f.start))} → ${f.end ? esc(fmtDate(f.end)) : "still frozen"}`);
+    const origin = originLine(bag);
+    const icons = logBagOpen && (bag.link || bag.brewNotes) ? `<span class="bagacts">${bag.link ? `<a class="bagicon" href="${esc(bag.link)}" target="_blank" rel="noopener" title="Open the roaster's page" aria-label="Open the roaster's page">${BAG_SVG_LINK}</a>` : ""}${bag.brewNotes ? `<button class="bagicon" type="button" id="guideBtn" aria-expanded="false" title="Roaster's brew notes" aria-label="Roaster's brew notes">${BAG_SVG_GUIDE}</button>` : ""}</span>` : "";
+    body.innerHTML = (origin || icons ? `<div class="bln">${esc(origin)}${icons}</div>` : "")
+      + (logBagOpen ? `<div class="bmeta">${meta.map(esc).join(" · ")}</div>` : "")
+      + (logBagOpen && freezer.length ? `<div class="bmeta">${onChip ? "Earlier in the freezer" : "In the freezer"}: ${freezer.join("; ")}</div>` : "")
+      + (bag.notes ? `<div class="bnotes">${esc(bag.notes)}</div>` : "")
+      + (logBagOpen && bag.brewNotes ? `<div class="roastguide" id="roastGuide" hidden>${esc(bag.brewNotes)}</div>` : "");
+    const gb = $("#guideBtn");
+    if (gb) gb.onclick = () => { const g = $("#roastGuide"), o = g.hidden; g.hidden = !o; gb.setAttribute("aria-expanded", String(o)); gb.classList.toggle("on", o); };
+    tb.hidden = !isFrozen(bag);
+    tb.onclick = () => { thaw(bag); updRoast(); };
     if (typeof paintRoasterLine === "function") paintRoasterLine();
+    paintStart();
+  };
+  $("#lbHead").onclick = () => { logBagOpen = !logBagOpen; updRoast(); };
+
+  // The slim line under the bean card: where to start, what to try next, or the best so far.
+  let spOpen = false;
+  const paintStart = () => {
+    const strip = $("#spStrip"); if (!strip) return;
+    const bag = S.records[field("bagId").value];
+    const sp = bag && !FORM.editing ? startPoint(bag, field("date").value) : null;
+    strip.hidden = !sp;
+    if (!sp) { strip.innerHTML = ""; return; }
+    const vv = sp.vals, r = ratio(vv);
+    const row = (k, lab, val, extra) => (val ? `<div class="sprow${sp.changed === k ? " chg" : ""}"><b>${lab}</b><span>${esc(val)}${extra ? `<i>${esc(extra)}</i>` : ""}</span></div>` : "");
+    strip.innerHTML = `<div class="sptop"><button type="button" class="sphead" id="spHead" aria-expanded="${spOpen}" aria-controls="spBody">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><b>${esc(sp.label)}</b><span class="spv">${esc(sp.summary)}</span></button>
+        <button type="button" class="spuse" id="spUse">Use ›</button></div>
+      <div class="spbody" id="spBody"${spOpen ? "" : " hidden"}>
+        <span class="spsrc">${esc(sp.src)}</span>
+        ${row("dose", "Coffee → water", isNum(vv.dose) && isNum(vv.waterG) ? `${vv.dose} g → ${vv.waterG} g` : isNum(vv.dose) ? `${vv.dose} g` : "", r ? ratioStr(r) : "")}
+        ${row("tempF", "Temp", tempStr(vv.tempF))}
+        ${row("grind", "Grind", vv.grind != null && vv.grind !== "" ? String(vv.grind) : "", sp.grindNote)}
+        ${row("bloom", "Bloom", [isNum(vv.bloomG) && `${vv.bloomG} g`, isNum(vv.bloomS) && `${vv.bloomS} s`].filter(Boolean).join(", "))}
+        ${row("pours", "Pours", isNum(vv.pours) ? String(vv.pours) : "")}
+        ${row("method", "Method", vv.method || "")}
+        ${sp.why ? `<p class="spwhy">${esc(sp.why)}</p>` : ""}
+        <button type="button" class="btn primary spapply" id="spApply">Use this recipe</button>
+      </div>`;
+    $("#spHead").onclick = () => { spOpen = !spOpen; paintStart(); };
+    const apply = () => {
+      const put1 = (k, val) => { if (val == null || val === "") return; const f = field(k); f.value = val; f.dispatchEvent(new Event("input", { bubbles: true })); };
+      if (isNum(vv.bloomG) || isNum(vv.bloomS)) FORM.bloomOpen = true;
+      put1("waterG", vv.waterG); put1("dose", vv.dose); put1("temp", tempDisp(vv.tempF));
+      put1("bloomG", vv.bloomG); put1("bloomS", vv.bloomS); put1("pours", vv.pours);
+      if (sp.own) put1("method", vv.method);
+      if (sp.setGrind) put1("grind", vv.grind);
+      FORM.dirty = true; updRatio(); updMini();
+      spOpen = false; paintStart();
+      toast(sp.setGrind ? "Recipe filled in." : "Recipe filled in. Grind left as it was.");
+    };
+    $("#spUse").onclick = apply; $("#spApply").onclick = apply;
   };
   updRoast();
   initLogExtras();
@@ -2162,6 +2426,7 @@ function viewLog(mode, id) {
     updMini();
   });
   field("date").addEventListener("input", () => { updRoast(); updMini(); });
+  field("date").addEventListener("click", (e) => { try { e.target.showPicker?.(); } catch {} });
   // Without a box to aim at, tapping anywhere in a value cell should land in its field.
   form.addEventListener("pointerdown", (e) => {
     const cell = e.target.closest(".val");
@@ -2409,13 +2674,6 @@ function paintRoasterLine() {
   if (sel) [...sel.options].forEach((o) => { const b = S.records[o.value];
     o.textContent = b?.beans && o.value !== "__new" ? b.beans + (b.finished ? " (finished)" : "") : o.textContent;
   });
-  const bag = S.records[sel?.value];
-  if (!bag?.roaster) return;
-  const div = document.createElement("div");
-  div.className = "roasterline roastername";
-  div.textContent = bag.roaster;
-  const pick = $(".bagcard .bagpick");
-  if (pick) pick.insertAdjacentElement("afterend", div);
   if (sel && !sel.dataset.shortBound) {
     sel.dataset.shortBound = "1";
     const longLabels = () => [...sel.options].forEach((o) => { const b = S.records[o.value];
@@ -2428,7 +2686,8 @@ function paintRoasterLine() {
     sel.addEventListener("change", () => setTimeout(() => { shortLabels(); }, 0));
   }
 }
-function paintBagExtras() {
+function paintBagExtras() { return; }
+function paintBagExtrasOld() {
   const card = $(".bagcard"), guide = $("#roastGuide");
   if (!card || !guide) return;
   $$(".bagacts", card).forEach((n) => n.remove());
@@ -2493,7 +2752,7 @@ function alongPaint() {
         <span class="rxby">${r.mine ? "Your recipe" : esc(r.by || "")}</span><span class="rxsp">${spec(r)}</span></button>`).join("")
     : `<div class="alongempty">No recipes for ${esc(AL.brewer)} yet. Add one in Recipes.</div>`;
   const r = AL.recipe;
-  const bw = $("#baWhat"); if (bw) bw.textContent = r ? r.name : `${AL.brewer} recipes`;
+  const bw = $("#baWhat"); if (bw) bw.textContent = r ? r.name : "Brew along";
   $("#alongPick").hidden = !!r; $("#alongChosen").hidden = !r; $("#alongRun").hidden = !r;
   const gh = $("#grindHint");
   if (gh) { gh.hidden = !(r && r.grind); gh.innerHTML = r && r.grind ? `recipe <b>${esc(String(r.grind).toLowerCase())}</b>` : ""; }
@@ -2651,7 +2910,7 @@ function alongStop() {
   clearInterval(AL.tick); AL.tick = null;
   const b = $("#bmGo"); if (b) { b.textContent = AL.elapsed > 0 ? "Resume" : "Start"; b.classList.remove("on"); }
   bmWake(false);
-  if (AL.recipe) paintAlong();
+  if (AL.recipe && $("#brewForm")) paintAlong();
 }
 function alongStart() {
   AL.t0 = Date.now() - AL.elapsed * 1000;
@@ -2664,7 +2923,7 @@ function alongReset() {
   clearInterval(AL.tick); AL.tick = null; AL.elapsed = 0; AL.step = null; bmWake(false);
   const b = $("#bmGo"); if (b) { b.textContent = "Start"; b.classList.remove("on"); }
   const f = $("#bmFold"); if (f) f.open = true;
-  if (AL.recipe) paintAlong();
+  if (AL.recipe && $("#brewForm")) paintAlong();
 }
 /* keep the screen on while brewing */
 async function bmWake(on) {
@@ -2738,7 +2997,7 @@ function bmClose() {
   const done = () => { el.hidden = true; };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) done(); else setTimeout(done, 340);
   if (AL.opener?.isConnected) AL.opener.focus({ preventScroll: true });
-  if (AL.recipe) paintAlong();
+  if (AL.recipe && $("#brewForm")) paintAlong();
 }
 
 function initLogExtras() {
@@ -2774,11 +3033,14 @@ function initLogExtras() {
     if (st.dataset.step === "waterG" || st.dataset.step === "bloomG") AL.touched.add(st.dataset.step);
     setTimeout(() => { markAllEmpty(); if (st.dataset.step === "dose" && AL.recipe) alongFill(false); }, 0);
   });
-  $("#bagSel").addEventListener("change", () => { paintProcess(); paintBagExtras(); });
+  $("#bagSel").addEventListener("change", () => { paintProcess(); });
 
   const along = $("#along");
-  along.open = LS.get("brewlog:alongOpen") === "1";
-  along.addEventListener("toggle", () => LS.set("brewlog:alongOpen", along.open ? "1" : "0"));
+  along.open = false; // starts folded so the page fits; the header link opens it
+  const alink = $("#alongLink");
+  const syncAlink = () => { alink.setAttribute("aria-expanded", String(along.open)); alink.classList.toggle("on", along.open); };
+  alink.addEventListener("click", () => { along.open = !along.open; syncAlink(); if (along.open) along.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+  along.addEventListener("toggle", syncAlink);
 
   alongPaint();
   renderAlong();
@@ -3192,7 +3454,8 @@ function bagRowHtml(bag, kind) {
   const dd = kind === "done" ? null : daysOff(bag);
   const sub = (bag.roaster ? `<span class="brs">${esc(bag.roaster)}</span>` : "")
     + (bag.roaster && bag.roastDate ? `<span class="bsep">&nbsp;·&nbsp;</span>` : "")
-    + (bag.roastDate ? `<span class="bdt${bag.roaster ? "" : " solo"}"><span class="bword">roasted </span>${esc(fmtDate(bag.roastDate))}</span>` : "");
+    + (bag.roastDate ? `<span class="bdt${bag.roaster ? "" : " solo"}"><span class="bword">roasted </span>${esc(fmtDate(bag.roastDate))}${bag.roastType ? `<span class="brtype"> \u00b7 ${esc(String(bag.roastType).toLowerCase())}</span>` : ""}</span>`
+      : bag.roastType ? `<span class="bdt brtype">${esc(String(bag.roastType).toLowerCase())}</span>` : "");
 
   let chips = "";
   if (kind === "done") {
@@ -3207,7 +3470,7 @@ function bagRowHtml(bag, kind) {
 
   const icons = bag.link || bag.brewNotes ? `<span class="bagacts">${bag.link ? `<a class="bagicon" href="${esc(bag.link)}" target="_blank" rel="noopener" title="Open the roaster's page" aria-label="Open the roaster's page">${BAG_SVG_LINK}</a>` : ""}${bag.brewNotes ? `<button class="bagicon" type="button" data-guide="${bag.id}" aria-expanded="false" title="Roaster's brew notes" aria-label="Roaster's brew notes">${BAG_SVG_GUIDE}</button>` : ""}</span>` : "";
   const origin = originLine(bag);
-  const meta = [bag.roastType ? String(bag.roastType).toLowerCase() + " roast" : "", plural(mine.length, "brew")];
+  const meta = [plural(mine.length, "brew")];
   if (kind === "done") {
     const fd = bagFinishDate(bag), a = dayNum(bag.roastDate), b = dayNum(fd);
     if (!isNaN(a) && !isNaN(b) && b >= a) meta.push(`lasted ${plural(b - a, "day")}`);
