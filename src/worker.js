@@ -1,7 +1,8 @@
 // Dialed — Cloudflare Worker (the display name lives in public/index.html and manifest.webmanifest)
 // Serves the app from /public and exposes: GET /api/config, POST /api/session,
 // POST /api/signout, POST /api/sync, POST /api/bag/scan, POST /api/bag/link,
-// POST /api/share, GET /api/shares, POST /api/share/delete, and public pages at /s/<id>.
+// POST /api/share, GET /api/shares, POST /api/share/delete, POST /api/advice,
+// and public pages at /s/<id>.
 //
 // Identity: Google Sign-In. The browser gets an ID token from Google, posts it
 // once to /api/session, and the worker verifies it and hands back a long-lived
@@ -133,6 +134,10 @@ async function handleApi(request, env, url, ctx) {
 
   if (url.pathname === "/api/bag/link" && request.method === "POST") {
     return json(await fillFromLink(await readJson(request), env));
+  }
+
+  if (url.pathname === "/api/advice" && request.method === "POST") {
+    return json(await brewAdvice(await readJson(request), env));
   }
 
   if (url.pathname === "/api/share" && request.method === "POST") {
@@ -775,6 +780,66 @@ function capError() {
   return e;
 }
 
+// ---------- Second opinion on a brew ----------
+//
+// POST /api/advice { bean, brew, taste, rating, notes, patterns } -> { text }
+// One short text reply from Workers AI. It answers from general brewing knowledge,
+// so the app labels it as a suggestion.
+
+const ADVICE_MODELS = ["@cf/meta/llama-3.1-8b-instruct-fp8-fast", "@cf/google/gemma-3-12b-it"];
+
+async function brewAdvice(body, env) {
+  if (!env.AI) throw httpError(500, "The second opinion isn't set up yet: add the AI binding to wrangler.jsonc.");
+  const bean = body.bean && typeof body.bean === "object" ? body.bean : {};
+  const brew = body.brew && typeof body.brew === "object" ? body.brew : {};
+  const n = (v) => (typeof v === "number" && isFinite(v) ? v : null);
+  const line = (label, v) => (v === "" || v == null ? "" : `${label}: ${v}`);
+  const mmssW = (s) => (n(s) == null ? "" : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`);
+  const facts = [
+    line("Coffee", [str(bean.beans), str(bean.roaster)].filter(Boolean).join(", ")),
+    line("Roast", str(bean.roastType, 30)),
+    line("Process", str(bean.process, 60)),
+    line("Origin", [str(bean.origin, 60), str(bean.region, 60)].filter(Boolean).join(", ")),
+    line("Variety", str(bean.variety, 80)),
+    line("Elevation", n(bean.elevation) != null ? `${Math.round(bean.elevation)} masl` : ""),
+    bean.decaf === true ? "Decaf: yes" : "",
+    line("Days off roast", n(bean.daysOffRoast)),
+    line("Dose", n(brew.dose) != null ? `${brew.dose} g` : ""),
+    line("Water", n(brew.waterG) != null ? `${brew.waterG} g` : ""),
+    line("Ratio", n(brew.ratio) != null ? `1:${brew.ratio}` : ""),
+    line("Water temperature", n(brew.tempF) != null ? `${Math.round(brew.tempF)} F` : ""),
+    line("Grind setting", [str(brew.grind, 30), str(brew.grinder, 60) && `on ${str(brew.grinder, 60)}`].filter(Boolean).join(" ")),
+    line("Bloom", [n(brew.bloomG) != null && `${brew.bloomG} g`, n(brew.bloomS) != null && `${brew.bloomS} s`].filter(Boolean).join(", ")),
+    line("Pours", n(brew.pours)),
+    line("Total brew time", mmssW(brew.timeS)),
+    line("Brewer", str(brew.brewer, 60)),
+    line("Filter", str(brew.filter, 60)),
+    line("Water type", str(brew.waterType, 60)),
+    line("Method", str(brew.method, 120)),
+    line("How it tasted", str(body.taste, 60)),
+    line("Rating", n(body.rating) != null ? `${body.rating}/10` : ""),
+    line("Their tasting notes", str(body.notes, 300)),
+  ].filter(Boolean);
+  const patterns = (Array.isArray(body.patterns) ? body.patterns : []).map((p) => str(p, 240)).filter(Boolean).slice(0, 4);
+  if (facts.length < 3) throw httpError(400, "There isn't enough about this brew to go on.");
+
+  const system = "You are an experienced pour-over coffee brewer giving a second opinion. From the beans, the recipe and how the cup tasted, say in two or three short sentences what most likely went wrong and the first one or two changes to make next time. Tailor it to this kind of bean: its roast, process and freshness. If the cup was balanced and rated well, say what to keep. Talk about grind only as finer or coarser, never as a number. Plain text only: no lists, no headings, no preamble.";
+  const user = `${facts.join("\n")}${patterns.length ? `\n\nPatterns from this person's own brews of similar beans:\n- ${patterns.join("\n- ")}` : ""}`;
+
+  for (const model of ADVICE_MODELS) {
+    try {
+      const raw = await env.AI.run(model, { messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: 220, temperature: 0.3 });
+      const t = modelText(raw);
+      const text = String(typeof t === "string" ? t : "").replace(/[*_#`]+/g, "").replace(/\s+/g, " ").trim().slice(0, 700);
+      if (text.length >= 20) return { text };
+    } catch (err) {
+      if (isCapError(err)) throw httpError(429, "The free AI allowance is used up for today. It resets at 00:00 UTC (8 p.m. in New York).");
+      console.log(`advice: ${model} failed: ${err && err.message}`);
+    }
+  }
+  throw httpError(502, "Couldn't get a second opinion just now. Try again.");
+}
+
 // ---------- Sharing ----------
 //
 // POST /api/share         { kind: "brew", brewId } | { kind: "bags" }  -> { id, url }
@@ -908,17 +973,17 @@ main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
 .brand svg{width:22px;height:22px}
 h1{margin:0 0 4px;font-size:26px;font-weight:750;font-stretch:125%;letter-spacing:-.035em}
 .lede{margin:0 0 14px;font-size:13px;color:#64748B}
-.bag{position:relative;overflow:hidden;border-radius:12px;padding:14px 16px 18px;color:#fff;background:linear-gradient(135deg,#0F172A,#1E3A8A);
+.bag{position:relative;overflow:hidden;border-radius:12px;padding:14px 16px 18px;color:#fff;background:linear-gradient(135deg,#1E3A8A,#2563EB);
   clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
 .bag::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.32);border-radius:10px;pointer-events:none;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
 .nm{font-size:19px;font-weight:750;font-stretch:112%;letter-spacing:-.02em;line-height:1.25}
 .rs{font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-stretch:112%}
-.bag .sub,.bag .ln{color:#BFCBF5}
+.bag .sub,.bag .ln{color:#DCE6FF}
 .sub{font-size:12.5px;color:#64748B}
 .ln{font-size:13px;color:#64748B;margin-top:5px;line-height:1.45}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.ch{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;white-space:nowrap}
+.ch{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#DBEAFE;color:#1D4ED8;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .bag .ch{background:#fff;color:#1E3A8A}
 .ch.fz,.bag .ch.fz{background:#6FA8FF;color:#101B3F}
 .score{display:flex;align-items:center;gap:12px;margin-top:12px}
@@ -933,7 +998,8 @@ dt{font-size:12.5px;color:#64748B;flex:none;width:64px}dd{margin:0;font-size:14.
 .grp{background:#fff;border:1px solid #D5DCE6;border-radius:12px;overflow:hidden;box-shadow:inset 5px 0 0 0 #1E3A8A}
 .row{padding:10px 12px 10px 17px}.row+.row{border-top:1px solid #E7EBF1}
 .top{display:flex;gap:8px;align-items:flex-start}.top>div:first-child{flex:1;min-width:0}
-.top .chips{margin-top:2px;flex-direction:column;align-items:flex-end;flex:none}
+.top .chips{margin-top:2px;flex-direction:column;align-items:flex-end;flex:0 1 auto;min-width:0;max-width:45%}
+.top>div:first-child .nm,.top>div:first-child .sub{overflow-wrap:anywhere}
 .nt{margin-top:6px;padding-left:9px;border-left:3px solid #E8912A;font-size:13px;font-style:italic}
 .bag .nt{border-left-color:#F0A94A}
 .now{margin-bottom:8px}
@@ -941,7 +1007,7 @@ dt{font-size:12.5px;color:#64748B;flex:none;width:64px}dd{margin:0;font-size:14.
 .empty{padding:40px 10px;text-align:center;color:#64748B}
 @media (prefers-color-scheme:dark){
   body{background:#04070D;color:#E8EAF2}.brand{color:#CBD5E1}
-  .bag{background:linear-gradient(135deg,#0B1222,#1E3A8A)}.bag::after{border-color:rgba(255,255,255,.5)}
+  .bag{background:linear-gradient(135deg,#0B1222,#1E3A8A)}.bag .sub,.bag .ln{color:#BFCBF5}.bag::after{border-color:rgba(255,255,255,.5)}
   .card,.grp{background:#070A11;border-color:#26324A}.grp{box-shadow:inset 5px 0 0 0 #2B4BB8}
   .ch2{background:#0B101A;border-color:#1A2333;color:#CBD5E1}.ch2 i{background:#172554;color:#60A5FA}
   dl div{border-color:#1A2333}.row+.row{border-color:#1E293B}
