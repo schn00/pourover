@@ -1919,7 +1919,7 @@ function guideFor(bag) {
 }
 function startPoint(bag, date) {
   const mine = brews().filter((b) => b.bagId === bag.id);
-  const pickVals = (b) => ({ dose: b.dose, waterG: b.waterG, tempF: b.tempF, grind: b.grind, bloomG: b.bloomG, bloomS: b.bloomS, pours: b.pours, method: b.method });
+  const pickVals = (b) => ({ dose: b.dose, waterG: b.waterG, tempF: b.tempF, grind: b.grind, bloomG: b.bloomG, bloomS: b.bloomS, pours: b.pours, method: b.method, brewer: b.brewer, filter: b.filter, waterType: b.waterType });
   const sumOf = (v) => [isNum(v.dose) && isNum(v.waterG) ? `${v.dose} g → ${v.waterG} g` : "", tempStr(v.tempF), v.grind != null && v.grind !== "" ? `grind ${v.grind}` : ""].filter(Boolean).join(" · ");
   const bestOf = (list) => list.filter((b) => isNum(b.rating)).reduce((a, b) => (!a || b.rating > a.rating ? b : a), null);
 
@@ -2305,7 +2305,7 @@ function setBand(title, rightHtml, collapse) {
   $("#bandTitle").textContent = title;
   $("#bandRight").innerHTML = rightHtml || "";
   const band = $("#band");
-  if (collapse) band.setAttribute("data-collapse", "1"); else band.removeAttribute("data-collapse");
+  band.removeAttribute("data-collapse"); // the header no longer swaps to a mini bar on scroll
   if (!collapse) $("#bandMini").innerHTML = "";
 }
 window.addEventListener("scroll", () => {
@@ -2596,17 +2596,31 @@ function viewLog(mode, id) {
         ${row("bloom", "Bloom", [isNum(vv.bloomG) && `${vv.bloomG} g`, isNum(vv.bloomS) && `${vv.bloomS} s`].filter(Boolean).join(", "))}
         ${row("pours", "Pours", isNum(vv.pours) ? String(vv.pours) : "")}
         ${row("method", "Method", vv.method || "")}
+        ${sp.own ? row("gear", "Gear", [vv.brewer, vv.filter, vv.waterType].filter(Boolean).join(" \u00b7 ")) : ""}
         ${sp.why ? `<p class="spwhy">${esc(sp.why)}</p>` : ""}
         <button type="button" class="btn primary spapply" id="spApply">Use this recipe</button>
       </div>`;
     $("#spHead").onclick = () => { spOpen = !spOpen; paintStart(); };
     const apply = () => {
-      const put1 = (k, val) => { if (val == null || val === "") return; const f = field(k); f.value = val; f.dispatchEvent(new Event("input", { bubbles: true })); };
+      // A remembered brew-along recipe rescales water and bloom whenever the dose changes.
+      // Hold that off while filling, and mark these as set by hand so it doesn't undo them later.
+      const wasFilling = AL.filling; AL.filling = true;
+      const put1 = (k, val) => {
+        const empty = val == null || val === "";
+        if (empty && !sp.own) return; // the roaster's recipe and the guide only fill what they know
+        const f = field(k); f.value = empty ? "" : val; f.dispatchEvent(new Event("input", { bubbles: true }));
+      };
       if (isNum(vv.bloomG) || isNum(vv.bloomS)) FORM.bloomOpen = true;
-      put1("waterG", vv.waterG); put1("dose", vv.dose); put1("temp", tempDisp(vv.tempF));
+      put1("dose", vv.dose); put1("waterG", vv.waterG); put1("temp", tempDisp(vv.tempF));
       put1("bloomG", vv.bloomG); put1("bloomS", vv.bloomS); put1("pours", vv.pours);
-      if (sp.own) put1("method", vv.method);
-      if (sp.setGrind) put1("grind", vv.grind);
+      if (sp.own) {
+        put1("method", vv.method);
+        for (const k of ["brewer", "filter", "waterType"]) if (vv[k]) put1(k, vv[k]); // gear follows the brew it came from
+      }
+      if (sp.setGrind && vv.grind != null && vv.grind !== "") put1("grind", vv.grind);
+      AL.touched.add("waterG"); AL.touched.add("bloomG");
+      AL.filling = wasFilling;
+      if (AL.recipe) renderAlong();
       FORM.dirty = true; updRatio(); updMini();
       spOpen = false; paintStart();
       toast(sp.setGrind ? "Recipe filled in." : "Recipe filled in. Grind left as it was.");
