@@ -1108,7 +1108,7 @@ body[data-view="log"]{--sheet:#EDF1F5;--accent:#2563EB;--accent-soft:#DBEAFE;--a
 #brewForm .lib.g{background:#F1F5F9;color:#64748B}
 #brewForm .lib.t{background:#FEF3C7;color:#D97706}
 #brewForm .gline .lib .lsi{width:14px;height:14px;color:inherit}
-#brewForm .bagcard{background:linear-gradient(135deg,#0F172A,#1E3A8A)}
+#brewForm .bagcard{background:linear-gradient(135deg,#1E3A8A,#2563EB)}
 #brewForm .bagcard .beanmeta .chip{background:#fff;color:#1E3A8A}
 #brewForm .rgrid .bc.rbox,#brewForm .tnotes,#brewForm .gearboard .bc,#brewForm .gearboard .bc.isempty{background:#F1F5F9}
 #brewForm .rgrid .bc.rtime{background:#F1F5F9;box-shadow:inset 0 0 0 1px #DBE3EE}
@@ -1120,7 +1120,7 @@ body[data-view="log"]{--sheet:#EDF1F5;--accent:#2563EB;--accent-soft:#DBEAFE;--a
 #brewForm .rgrid .nlab .ratio{display:inline-block;position:static;margin-left:5px;font-size:11.5px;font-weight:650;line-height:1.3;padding:1px 6px;border-radius:999px;color:var(--accent);background:var(--accent-soft);vertical-align:1px}
 #brewForm .rgrid .nlab .ratio[hidden]{display:none}
 #brewForm .rgrid .rbig .nlab{display:flex;align-items:center;gap:0}
-#brewForm .saverow .btn.primary{background:linear-gradient(135deg,#0F172A,#1E3A8A);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(30,58,138,.25)}
+#brewForm .saverow .btn.primary{background:linear-gradient(135deg,#1E3A8A,#2563EB);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(30,58,138,.25)}
 [data-theme="dark"] #brewForm .lsec{background:#070A11;border-color:#1A2333;box-shadow:none}
 [data-theme="dark"] #brewForm .rsec .lsh,[data-theme="dark"] #brewForm .tsec .lsh,[data-theme="dark"] #brewForm .gsh{background:#0B101A;color:#CBD5E1;border-bottom-color:#1A2333}
 [data-theme="dark"] #brewForm .lib.r{background:#172554;color:#60A5FA}
@@ -1174,7 +1174,7 @@ body:not([data-view="log"]) .rxspecs i{color:var(--label)!important}
 body:not([data-view="log"]) .pours .prow{border-top:1px solid var(--cardline)}
 
 /* the bag you're on: same fade + inner line as the log page */
-body[data-view="bags"] .item.recent{position:relative;overflow:hidden;background:linear-gradient(135deg,#0F172A,#1E3A8A)!important;color:#fff;border-color:transparent!important;box-shadow:0 4px 14px rgba(30,58,138,.2);
+body[data-view="bags"] .item.recent{position:relative;overflow:hidden;background:linear-gradient(135deg,#1E3A8A,#2563EB)!important;color:#fff;border-color:transparent!important;box-shadow:0 4px 14px rgba(30,58,138,.2);
   clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%)}
 body[data-view="bags"] .item.recent::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.32);border-radius:10px;pointer-events:none;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
@@ -1206,7 +1206,7 @@ body[data-view="insights"] .bar{height:5px;border-radius:3px;background:var(--so
 body[data-view="insights"] .bar i,body[data-view="insights"] .bar>span{border-radius:3px;background:var(--accent)!important}
 
 /* buttons */
-body:not([data-view="log"]) .btn.primary{background:linear-gradient(135deg,#0F172A,#1E3A8A);border-color:transparent;color:#fff;border-radius:12px}
+body:not([data-view="log"]) .btn.primary{background:linear-gradient(135deg,#1E3A8A,#2563EB);border-color:transparent;color:#fff;border-radius:12px}
 [data-theme="dark"] body:not([data-view="log"]) .btn.primary{background:linear-gradient(135deg,#1E3A8A,#2563EB)}
 
 /* more visible card lines everywhere */
@@ -1252,7 +1252,7 @@ body[data-view="brew"] dl.facts dd{font-size:14.5px}
 body[data-view="history"] .hrate[class*="rate"]{background:var(--rb)!important;color:var(--rf)!important}
 
 /* brew detail: bean card on top, then cards for next time, notes and recipe */
-body[data-view="brew"] main>.srow:first-child{position:relative;overflow:hidden;background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border-radius:12px;padding:14px 16px;margin-top:4px;
+body[data-view="brew"] main>.srow:first-child{position:relative;overflow:hidden;background:linear-gradient(135deg,#1E3A8A,#2563EB);color:#fff;border-radius:12px;padding:14px 16px;margin-top:4px;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%);box-shadow:0 4px 14px rgba(30,58,138,.2)}
 body[data-view="brew"] main>.srow:first-child::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.32);border-radius:10px;pointer-events:none;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
@@ -1345,7 +1345,7 @@ body[data-view="bags"] main{--rose-e:#B8707A;--rose-bg:#F8ECEE;--rose-t:#8A4651;
 .bempty{padding:18px 4px;text-align:center;font-size:13.5px;color:var(--label)}
 
 /* the bag you brewed last: navy fade with the inner line, pinned on top */
-.bnow{position:relative;overflow:hidden;margin:0 0 8px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#0F172A,#1E3A8A);box-shadow:0 4px 14px rgba(30,58,138,.2);
+.bnow{position:relative;overflow:hidden;margin:0 0 8px;border-radius:12px;color:#fff;background:linear-gradient(135deg,#1E3A8A,#2563EB);box-shadow:0 4px 14px rgba(30,58,138,.2);
   clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
 .bnow::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.32);border-radius:10px;pointer-events:none;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%)}
@@ -1484,8 +1484,17 @@ body[data-view="log"] .band .banddate.lbd:focus-within{outline:2px solid var(--a
 #brewForm .alink:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 #brewForm .along>summary.bachip{display:none}
 #brewForm .along:not([open]){display:none!important}
-#brewForm .along{margin:0 12px 10px}
-#brewForm .along .alongbody{padding-top:8px}
+#brewForm .alink{gap:5px;padding:3px 10px;border-radius:999px;background:var(--accent-soft)}
+#brewForm .alink svg{width:11px;height:11px;fill:currentColor;stroke:none;transition:none}
+#brewForm .along[open]{position:fixed;left:0;right:0;bottom:0;z-index:12;max-width:560px;margin:0 auto;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;
+  border-radius:18px 18px 0 0;background:var(--card,var(--surface))!important;box-shadow:0 -10px 40px rgba(15,23,42,.28);padding:0 4px calc(10px + env(safe-area-inset-bottom))!important}
+[data-theme="dark"] #brewForm .along[open]{background:#0B101A!important;box-shadow:0 0 0 1px #26324A}
+.alongdim{position:fixed;inset:0;z-index:11;background:rgba(15,23,42,.45)}
+.alongdim[hidden]{display:none}
+body.alongup{overflow:hidden}
+.alonghead{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 8px}
+.alonghead b{font-size:19px;font-weight:750;letter-spacing:-.02em}
+#brewForm .lbag .bbest{color:#CFD9FF}
 #brewForm .rgrid{padding:8px 12px 8px;gap:5px 8px}
 #brewForm .rgrid .bc,#brewForm .rgrid .bc.isempty,#brewForm .rgrid .bc.bloom{padding:4px 9px}
 #brewForm .rgrid .val input{font-size:20px}
@@ -1505,6 +1514,39 @@ body[data-view="log"] .band .banddate.lbd:focus-within{outline:2px solid var(--a
 #brewForm .tcomp .tastesaid{font-size:12px;margin-top:3px}
 body[data-view="log"] .saverow{margin-top:8px}
 #brewForm .saverow .btn.primary{min-height:46px}
+
+/* light mode: the coffee card fades navy to cobalt; lighter secondary text to match */
+:root:not([data-theme="dark"]) #brewForm .lbag .bsub,:root:not([data-theme="dark"]) #brewForm .lbag .bln,:root:not([data-theme="dark"]) #brewForm .lbag .bmeta,
+:root:not([data-theme="dark"]) .bnow .bsub,:root:not([data-theme="dark"]) .bnow .bln,:root:not([data-theme="dark"]) .bnow .bmeta{color:#DCE6FF}
+:root:not([data-theme="dark"]) #brewForm .lbag .bchev,:root:not([data-theme="dark"]) .bnow .bchev{stroke:#DCE6FF}
+:root:not([data-theme="dark"]) #brewForm .lbag .bbest,:root:not([data-theme="dark"]) .bnow .bbest,:root:not([data-theme="dark"]) #brewForm .lbag .linkbtn,:root:not([data-theme="dark"]) .bnow .linkbtn,:root:not([data-theme="dark"]) #brewForm .lbag .lbchange span{color:#fff}
+
+/* bean-type advice and Insights filter */
+details.tmore{margin-top:12px;border-top:1px solid var(--hair)}
+details.tmore>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0 2px;font-size:13.5px;font-weight:650;color:var(--accent)}
+details.tmore>summary::-webkit-details-marker{display:none}
+details.tmore>summary .chev{width:13px;height:13px;transition:transform .15s}
+details.tmore[open]>summary .chev{transform:rotate(180deg)}
+.tmbody{padding-top:6px}
+.tmsub{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--label,var(--muted));margin:4px 0 2px}
+.tmi{display:flex;gap:9px;padding:7px 0;border-top:1px solid var(--hair);font-size:13.5px;line-height:1.45}
+.tmsub+.tmi,.tmbody>.tmi:first-child{border-top:0}
+.tmi svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tmi.up svg{color:var(--good)}.tmi.warn svg{color:var(--warn)}.tmi.flat svg,.tmi.guide svg{color:var(--label,var(--muted))}
+.tmfoot{margin:8px 0 0;font-size:12px;color:var(--label,var(--muted));line-height:1.45}
+.tmask{margin-top:12px;width:100%;border-radius:10px}
+.aiout{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:13.5px;line-height:1.5}
+.aiout[hidden]{display:none}
+.aiout p{margin:0}
+.aiout small{display:block;margin-top:6px;font-size:11.5px;color:var(--label,var(--muted))}
+.aiout.err{color:var(--warn)}
+.ifilt{margin-top:4px}
+.kvrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--hair);font-size:13.5px}
+h2+.kvrow{border-top:0}
+.kvrow b{font-weight:600;flex:none}
+.kvrow>span:last-child{margin-left:auto;color:var(--label,var(--muted));text-align:right}
+.kvrow .kbar{flex:1;min-width:20px;height:5px;border-radius:3px;background:var(--soft);overflow:hidden}
+.kvrow .kbar i{display:block;height:100%;border-radius:3px;background:var(--accent)}
 </style>
 </head>
 <body>
@@ -1940,6 +1982,156 @@ function startPoint(bag, date) {
 }
 
 // =====================================================================
+// Bean types: learn from your other brews of similar beans
+// =====================================================================
+const FAM_NAME = { washed: "Washed", natural: "Natural", honey: "Honey", anaerobic: "Anaerobic" };
+const GROUP_MIN = 6;
+// The groups a bag belongs to, most specific first.
+function bagGroupKeys(g) {
+  if (!g) return [];
+  const fam = procFamily(g.process), rt = g.roastType || "", out = [];
+  if (fam && rt) out.push({ k: `t:${fam}|${rt}`, label: `${FAM_NAME[fam]} · ${rt.toLowerCase()}`, phrase: `${fam} ${rt.toLowerCase()} roast` });
+  if (rt) out.push({ k: `r:${rt}`, label: `${rt} roast`, phrase: `${rt.toLowerCase()} roast` });
+  const o = String(g.origin || "").trim(), v = String(g.variety || "").trim();
+  if (o) out.push({ k: `o:${o.toLowerCase()}`, label: o, phrase: `${o} coffee` });
+  if (v) out.push({ k: `v:${v.toLowerCase()}`, label: v, phrase: `${v} coffee` });
+  return out;
+}
+const inGroup = (b, k) => bagGroupKeys(S.records[b.bagId]).some((x) => x.k === k);
+// Every group with enough rated brews to say something.
+function beanGroups(min = GROUP_MIN) {
+  const m = new Map();
+  for (const b of brews()) {
+    if (!isNum(b.rating)) continue;
+    for (const x of bagGroupKeys(S.records[b.bagId])) { if (!m.has(x.k)) m.set(x.k, { ...x, n: 0 }); m.get(x.k).n++; }
+  }
+  const order = { t: 0, r: 1, o: 2, v: 3 };
+  return [...m.values()].filter((x) => x.n >= min).sort((a, b) => order[a.k[0]] - order[b.k[0]] || b.n - a.n);
+}
+// The most specific type (process + roast, then roast) with enough rated brews.
+function groupForBag(bag, min = GROUP_MIN) {
+  const keys = bagGroupKeys(bag).filter((x) => x.k[0] === "t" || x.k[0] === "r");
+  let most = null;
+  for (const x of keys) {
+    const list = brews().filter((b) => inGroup(b, x.k)), n = list.filter((b) => isNum(b.rating)).length;
+    if (n >= min) return { ...x, list, n, ok: true };
+    if (!most) most = { ...x, list, n, ok: false };
+  }
+  return most;
+}
+function tasteTally(list) {
+  const t = list.filter((b) => b.taste);
+  const c = (f) => t.filter((b) => f(b.taste)).length;
+  return { n: t.length, sour: c((x) => x.x < -0.25), bitter: c((x) => x.x > 0.25), weak: c((x) => x.y < -0.25), strong: c((x) => x.y > 0.25),
+    balanced: c((x) => Math.abs(x.x) <= 0.25 && Math.abs(x.y) <= 0.25) };
+}
+const topThird = (rated) => { const srt = [...rated].sort((a, b) => b.rating - a.rating); return srt.slice(0, Math.max(2, Math.round(srt.length / 3))); };
+const TYPE_CATS = () => [...catDefs.filter((c) => c.k !== "roastType"), { k: "method", name: "Method", get: (b) => b.method }];
+// What your best-rated brews in a group have in common.
+function whatWorks(list) {
+  const rated = list.filter((b) => isNum(b.rating)), top = topThird(rated), rows = [];
+  for (const f of factorDefs()) {
+    const vals = top.map((b) => f.get(b)).filter(isNum).sort((a, b) => a - b);
+    if (vals.length < 2) continue;
+    const lo = vals[0], hi = vals.at(-1);
+    rows.push({ name: f.k === "grind" ? "Grind" : f.name, text: f.range ? f.range(lo, hi) : f.fmt(lo) === f.fmt(hi) ? f.fmt(lo) : `${f.fmt(lo)} to ${f.fmt(hi)}` });
+  }
+  for (const c of TYPE_CATS()) {
+    const by = {};
+    for (const b of rated) { const v = String(c.get(b) || "").trim(); if (v) (by[v] ||= []).push(b.rating); }
+    const gs = Object.entries(by).filter(([, a]) => a.length >= 2).map(([v, a]) => ({ v, m: mean(a), n: a.length }));
+    if (gs.length < 2) continue;
+    const best = gs.reduce((a, g) => (g.m > a.m ? g : a));
+    rows.push({ name: c.name, text: `${best.v} (avg ${round(best.m, 1)}, ${plural(best.n, "brew")})` });
+  }
+  return { rows, topN: top.length, n: rated.length };
+}
+// How one cup differs from what has worked for its bean type.
+function typeNotes(b, grp) {
+  const out = [];
+  if (!grp || !grp.ok) return out;
+  const tally = tasteTally(grp.list);
+  for (const [k, word] of [["sour", "sour"], ["bitter", "bitter"], ["weak", "weak"], ["strong", "too strong"]]) {
+    if (tally[k] >= 3 && tally[k] / tally.n >= 0.5) out.push({ kind: "warn", effect: 9, text: `${tally[k]} of your ${tally.n} ${grp.phrase} cups came out ${word}. That's a pattern for these beans, not just one cup.` });
+  }
+  const others = grp.list.filter((x) => x.id !== b.id && isNum(x.rating));
+  if (others.length < 5) return out;
+  const top = topThird(others);
+  for (const f of factorDefs()) {
+    const v = f.get(b); if (!isNum(v)) continue;
+    const tv = top.map((x) => f.get(x)).filter(isNum).sort((p, q) => p - q);
+    if (tv.length < 2) continue;
+    const lo = tv[0], hi = tv.at(-1);
+    if (v >= lo && v <= hi) continue;
+    const withV = others.filter((x) => isNum(f.get(x)));
+    const inn = withV.filter((x) => f.get(x) >= lo && f.get(x) <= hi), outr = withV.filter((x) => f.get(x) < lo || f.get(x) > hi);
+    if (outr.length < 2 || inn.length < 2) continue;
+    const gain = mean(inn.map((x) => x.rating)) - mean(outr.map((x) => x.rating));
+    if (gain < 0.5) continue;
+    const range = f.range ? f.range(lo, hi) : f.fmt(lo) === f.fmt(hi) ? f.fmt(lo) : `${f.fmt(lo)} to ${f.fmt(hi)}`;
+    const name = f.k === "grind" ? "Grind" : f.name;
+    out.push({ kind: "up", effect: gain, text: `${name}: your best ${grp.phrase} cups were at ${range} (avg ${round(mean(inn.map((x) => x.rating)), 1)}). This cup was ${f.fmt(v)}.` });
+  }
+  for (const c of TYPE_CATS()) {
+    const cv = String(c.get(b) || "").trim(); if (!cv) continue;
+    const by = {};
+    for (const x of others) { const v = String(c.get(x) || "").trim(); if (v) (by[v] ||= []).push(x.rating); }
+    const gs = Object.entries(by).filter(([, a]) => a.length >= 2).map(([v, a]) => ({ v, m: mean(a) }));
+    if (gs.length < 2 || !by[cv] || by[cv].length < 2) continue;
+    const best = gs.reduce((a, g) => (g.m > a.m ? g : a)), mine = mean(by[cv]);
+    if (best.v === cv || best.m - mine < 0.7) continue;
+    out.push({ kind: "up", effect: best.m - mine, text: `${c.name}: ${best.v} averaged ${round(best.m, 1)} for these, ${cv} ${round(mine, 1)}. This cup used ${cv}.` });
+  }
+  const sorted = out.sort((x, y) => y.effect - x.effect).slice(0, 4);
+  if (!sorted.some((x) => x.kind === "up")) sorted.push({ kind: "flat", effect: 0, text: `This cup's settings were in line with your best ${grp.phrase} brews.` });
+  return sorted;
+}
+const TYPE_ICON = {
+  up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v5M12 17.5v.5"/></svg>',
+  flat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>',
+  guide: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h4"/></svg>',
+};
+function typeMoreHtml(b) {
+  const bag = S.records[b.bagId]; if (!bag) return "";
+  const grp = groupForBag(bag), guide = guideFor(bag);
+  const notes = typeNotes(b, grp);
+  const title = grp ? `More for ${grp.phrase}s` : "More for these beans";
+  const item = (kind, text) => `<div class="tmi ${kind}">${TYPE_ICON[kind]}<span>${esc(text)}</span></div>`;
+  const bags = grp ? new Set(grp.list.map((x) => x.bagId)).size : 0;
+  return `<details class="tmore" id="tMore"><summary><span>${esc(title)}</span>${CHEV}</summary><div class="tmbody">
+    ${grp && grp.ok ? `<div class="tmsub">From your ${grp.n} rated ${esc(grp.phrase)} brews</div>${notes.map((n) => item(n.kind, n.text)).join("")}` : ""}
+    ${guide && guide.why.length ? item("guide", "Guide: " + guide.why.join("; ") + ".") : ""}
+    ${grp && grp.ok ? (grp.n < 15 ? `<p class="tmfoot">Early signal: based on ${plural(grp.n, "brew")} across ${plural(bags, "bag")}.</p>` : "")
+      : `<p class="tmfoot">${grp ? `Patterns from your own brews appear once you've rated ${GROUP_MIN} ${esc(grp.phrase)} brews (${grp.n} so far).` : "Add a roast type or process to this bag to get advice for its bean type."}</p>`}
+    <button type="button" class="btn sm tmask" id="askAI">Ask for a second opinion</button>
+    <div class="aiout" id="aiOut" hidden></div>
+  </div></details>`;
+}
+async function askSecondOpinion(b) {
+  const btn = $("#askAI"), box = $("#aiOut"); if (!btn || !box) return;
+  const bag = S.records[b.bagId] || {}, dd = bag.roastDate ? daysOff(bag, b.date) : null, grp = groupForBag(bag);
+  const body = {
+    bean: { beans: bag.beans, roaster: bag.roaster, roastType: bag.roastType, process: bag.process, origin: bag.origin, region: bag.region, variety: bag.variety, elevation: bag.elevation, decaf: !!bag.decaf, daysOffRoast: dd ? dd.adjusted : null },
+    brew: { dose: b.dose, waterG: b.waterG, ratio: ratio(b) ? round(ratio(b), 1) : null, tempF: b.tempF, grind: b.grind, grinder: b.grinder, bloomG: b.bloomG, bloomS: b.bloomS, pours: b.pours, timeS: b.timeS, brewer: b.brewer, filter: b.filter, waterType: b.waterType, method: b.method },
+    taste: b.taste ? tasteText(b.taste) : "", rating: b.rating, notes: b.notes || "",
+    patterns: typeNotes(b, grp).filter((n) => n.kind !== "flat").map((n) => n.text),
+  };
+  btn.disabled = true; btn.textContent = "Thinking…"; box.hidden = true; box.classList.remove("err");
+  let msg = "", ok = false;
+  try {
+    const res = await fetch("/api/advice", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    if (res.status === 401 || res.status === 403) msg = "Sign in to ask for a second opinion.";
+    else if (!(res.headers.get("content-type") || "").includes("json")) msg = "The second opinion needs the Dialed server, so it doesn't work here.";
+    else { const d = await res.json().catch(() => ({})); ok = res.ok && !!d.text; msg = ok ? d.text : d.error || "Couldn't get a second opinion. Try again."; }
+  } catch { msg = "You're offline. Try again once you're connected."; }
+  if (!box.isConnected) return;
+  box.hidden = false; box.classList.toggle("err", !ok);
+  box.innerHTML = `<p>${esc(msg)}</p>${ok ? `<small>AI suggestion from the bean details and your recipe. It hasn't tasted your coffee.</small>` : ""}`;
+  btn.disabled = false; btn.textContent = ok ? "Ask again" : "Ask for a second opinion";
+}
+
+// =====================================================================
 // Sync
 // =====================================================================
 let syncTimer = null, syncing = false, syncAgain = false, healTries = 0;
@@ -2211,7 +2403,7 @@ function viewLog(mode, id) {
     <div class="spstrip" id="spStrip" hidden></div>
 
     <section class="lsec rsec">
-      <div class="lsh"><span class="lib r"><svg class="lsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3M7.5 14h9"/></svg></span><span>recipe</span><button type="button" class="alink" id="alongLink" aria-expanded="false" aria-controls="along"><span id="baWhat">Brew along</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div class="lsh"><span class="lib r"><svg class="lsi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3M7.5 14h9"/></svg></span><span>recipe</span><button type="button" class="alink" id="alongLink" aria-expanded="false" aria-controls="along"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>Brew along</span></button></div>
       <div class="board rgrid">
         <div class="bc rc rbig rcof"><div class="num"><span class="nlab">coffee</span><span class="val">
           <input data-k="dose" data-r data-t="num" inputmode="decimal" size="4" value="${v(d.dose)}" placeholder="15" aria-label="Coffee in grams"><i>g</i></span></div>
@@ -2238,6 +2430,7 @@ function viewLog(mode, id) {
       <details class="along" id="along">
         <summary class="bachip"><span class="alab">Brew along</span><svg class="bachev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary>
         <div class="alongbody">
+          <div class="alonghead"><b>Brew along</b><button type="button" class="iconbtn" id="alongClose" aria-label="Close">\u2715</button></div>
           <div class="alongpick" id="alongPick">
             <label class="brewrow"><span>brewer</span><select id="brewerPick" aria-label="Brewer"></select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>
             <div class="rxlist" id="rxList"></div>
@@ -2262,6 +2455,7 @@ function viewLog(mode, id) {
           </div>
         </div>
       </details>
+      <div class="alongdim" id="alongDim" hidden></div>
     </section>
 
     <section class="lsec gsec">
@@ -2354,22 +2548,26 @@ function viewLog(mode, id) {
 
     const mine = brews().filter((b) => b.bagId === bag.id);
     const best = mine.filter((b) => isNum(b.rating)).reduce((a, b) => (!a || b.rating > a.rating ? b : a), null);
-    const meta = [plural(mine.length, "brew")];
-    if (best) meta.push(`best ${best.rating}/10`);
-    if (dd && dd.frozen) meta.push(`${dd.total} days since roast, ${dd.frozen} frozen`);
-    if (!bag.roastDate) meta.push("add a roast date to track freshness");
+    const meta = [plural(mine.length, "brew")], meta2 = [];
+    if (dd && dd.frozen) meta2.push(`${dd.total} days since roast, ${dd.frozen} frozen`);
+    if (!bag.roastDate) meta2.push("add a roast date to track freshness");
     const periods = (bag.freezes || []).filter((f) => f.start);
     const onChip = periods.length && (isFrozen(bag) || lastThaw(bag)) ? 1 : 0;
     const freezer = periods.slice(0, periods.length - onChip).reverse().map((f) => `${esc(fmtDate(f.start))} → ${f.end ? esc(fmtDate(f.end)) : "still frozen"}`);
     const origin = originLine(bag);
     const icons = logBagOpen && (bag.link || bag.brewNotes) ? `<span class="bagacts">${bag.link ? `<a class="bagicon" href="${esc(bag.link)}" target="_blank" rel="noopener" title="Open the roaster's page" aria-label="Open the roaster's page">${BAG_SVG_LINK}</a>` : ""}${bag.brewNotes ? `<button class="bagicon" type="button" id="guideBtn" aria-expanded="false" title="Roaster's brew notes" aria-label="Roaster's brew notes">${BAG_SVG_GUIDE}</button>` : ""}</span>` : "";
     body.innerHTML = (origin || icons ? `<div class="bln">${esc(origin)}${icons}</div>` : "")
-      + (logBagOpen ? `<div class="bmeta">${meta.map(esc).join(" · ")}</div>` : "")
+      + (logBagOpen ? `<div class="bmeta">${meta.map(esc).join(" · ")}${best ? ` · <button type="button" class="bbest" id="lbBest">best ${best.rating}/10 ›</button>` : ""}${meta2.length ? " · " + meta2.map(esc).join(" · ") : ""}</div>` : "")
       + (logBagOpen && freezer.length ? `<div class="bmeta">${onChip ? "Earlier in the freezer" : "In the freezer"}: ${freezer.join("; ")}</div>` : "")
       + (bag.notes ? `<div class="bnotes">${esc(bag.notes)}</div>` : "")
       + (logBagOpen && bag.brewNotes ? `<div class="roastguide" id="roastGuide" hidden>${esc(bag.brewNotes)}</div>` : "");
     const gb = $("#guideBtn");
     if (gb) gb.onclick = () => { const g = $("#roastGuide"), o = g.hidden; g.hidden = !o; gb.setAttribute("aria-expanded", String(o)); gb.classList.toggle("on", o); };
+    const lb = $("#lbBest");
+    if (lb) lb.onclick = () => {
+      if (FORM.dirty && !armed(lb, "Leave this brew?")) return; // a second tap confirms when there's something typed
+      historyBag = bag.id; historyMonth = "all"; historyGrid = null; go("brew/" + best.id);
+    };
     tb.hidden = !isFrozen(bag);
     tb.onclick = () => { thaw(bag); updRoast(); };
     if (typeof paintRoasterLine === "function") paintRoasterLine();
@@ -2752,7 +2950,7 @@ function alongPaint() {
         <span class="rxby">${r.mine ? "Your recipe" : esc(r.by || "")}</span><span class="rxsp">${spec(r)}</span></button>`).join("")
     : `<div class="alongempty">No recipes for ${esc(AL.brewer)} yet. Add one in Recipes.</div>`;
   const r = AL.recipe;
-  const bw = $("#baWhat"); if (bw) bw.textContent = r ? r.name : "Brew along";
+  
   $("#alongPick").hidden = !!r; $("#alongChosen").hidden = !r; $("#alongRun").hidden = !r;
   const gh = $("#grindHint");
   if (gh) { gh.hidden = !(r && r.grind); gh.innerHTML = r && r.grind ? `recipe <b>${esc(String(r.grind).toLowerCase())}</b>` : ""; }
@@ -3038,9 +3236,13 @@ function initLogExtras() {
   const along = $("#along");
   along.open = false; // starts folded so the page fits; the header link opens it
   const alink = $("#alongLink");
-  const syncAlink = () => { alink.setAttribute("aria-expanded", String(along.open)); alink.classList.toggle("on", along.open); };
-  alink.addEventListener("click", () => { along.open = !along.open; syncAlink(); if (along.open) along.scrollIntoView({ block: "nearest", behavior: "smooth" }); });
+  const syncAlink = () => { alink.setAttribute("aria-expanded", String(along.open)); $("#alongDim").hidden = !along.open; document.body.classList.toggle("alongup", along.open); };
+  const alongShut = () => { along.open = false; syncAlink(); };
+  alink.addEventListener("click", () => { along.open = true; syncAlink(); along.scrollTop = 0; });
+  $("#alongClose").addEventListener("click", alongShut);
+  $("#alongDim").addEventListener("click", alongShut);
   along.addEventListener("toggle", syncAlink);
+  window.addEventListener("hashchange", () => document.body.classList.remove("alongup"), { once: true });
 
   alongPaint();
   renderAlong();
@@ -3281,6 +3483,7 @@ function viewBrew(id) {
       ${a.lead.why ? `<p class="why">${esc(a.lead.why)}</p>` : ""}
       ${a.also.length ? `<div class="subrule ${diag.kind}">if that isn&rsquo;t enough</div>
         ${a.also.map((t) => `<div class="tip"><b>${esc(t.text)}${t.swap ? ` Try ${t.swap.to}.` : ""}</b>${t.why ? `<span>${esc(t.why)}</span>` : ""}</div>`).join("")}` : ""}
+       ${typeMoreHtml(b)}
     </div>
 
     ${a.notes.length || bestLine ? `<div class="sect sknow"><span>worth knowing about these beans</span></div>
@@ -3312,6 +3515,7 @@ function viewBrew(id) {
     </div>`;
   const rxBox = $("#rxBox");
   if (rxBox) rxBox.addEventListener("toggle", () => { try { localStorage.setItem("dialed.rx", rxBox.open ? "1" : "0"); } catch {} });
+  const ask = $("#askAI"); if (ask) ask.onclick = () => askSecondOpinion(b);
   $("#shareBrew").onclick = (e) => { e.preventDefault(); e.stopPropagation(); openShareSheet({
     title: "Share this brew",
     blurb: "Shares the bag, your rating, how it tasted and the full recipe. Your tasting notes and the next-time advice stay private.",
@@ -4060,16 +4264,21 @@ function analyse(rated) {
   return rows.sort((a, b) => b.spread - a.spread);
 }
 
-let insightFactor = "days", insightBag = "all";
+let insightFactor = "days", insightBag = "all", insightGroup = "all";
 function viewInsights() {
-  const all = brews();
-  const rated = all.filter((b) => isNum(b.rating));
+  let all = brews();
+  let rated = all.filter((b) => isNum(b.rating));
   const need = 5;
   if (rated.length < need) {
     setBand("Insights", "", false);
     main.innerHTML = `<div class="empty"><h1>Insights need a few more cups</h1><p>Rate ${need - rated.length} more brew${need - rated.length === 1 ? "" : "s"} and this page will start showing which factors move your ratings.</p><button class="btn primary" type="button" data-go="log">Log a brew</button></div>${tasteMap(all)}`;
     return;
   }
+  const groups = beanGroups();
+  if (!groups.some((g) => g.k === insightGroup)) insightGroup = "all";
+  const grp = groups.find((g) => g.k === insightGroup) || null;
+  if (grp) { all = all.filter((b) => inGroup(b, grp.k)); rated = all.filter((b) => isNum(b.rating)); }
+  const tally = grp ? tasteTally(all) : null, works = grp ? whatWorks(all) : null;
   const last10 = rated.slice(0, 10);
   const byBag = {};
   rated.forEach((b) => (byBag[b.bagId] ||= []).push(b.rating));
@@ -4080,10 +4289,22 @@ function viewInsights() {
   if (!defs.some((f) => f.k === insightFactor)) insightFactor = "days";
   const f = defs.find((x) => x.k === insightFactor);
   const bagsUsed = [...new Set(rated.map((b) => b.bagId))].map((id) => S.records[id]).filter(Boolean);
+  if (insightBag !== "all" && !bagsUsed.some((g) => g.id === insightBag)) insightBag = "all";
   const pts = rated.filter((b) => insightBag === "all" || b.bagId === insightBag).map((b) => ({ x: f.get(b), y: b.rating })).filter((p) => isNum(p.x));
 
   setBand("Insights", `<span class="bandnote">${rated.length} rated</span>`, false);
+  const tRow = (lab, n) => (n ? `<div class="kvrow"><b>${lab}</b><span class="kbar"><i style="width:${Math.round((n / tally.n) * 100)}%"></i></span><span>${n} of ${tally.n}</span></div>` : "");
   main.innerHTML = `
+    ${groups.length ? `<div class="bfilt ifilt" role="group" aria-label="Bean type"><button type="button" class="bfc" data-ig="all" aria-pressed="${!grp}">All brews</button>${groups.map((g) => `<button type="button" class="bfc" data-ig="${esc(g.k)}" aria-pressed="${grp?.k === g.k}">${esc(g.label)}</button>`).join("")}</div>` : ""}
+    ${grp ? `<div class="srow"><h2>what&rsquo;s gone wrong</h2>
+      ${tally.n >= 3 ? tRow("Sour (under-extracted)", tally.sour) + tRow("Bitter (over-extracted)", tally.bitter) + tRow("Weak", tally.weak) + tRow("Too strong", tally.strong) + tRow("Balanced", tally.balanced)
+        + `<p class="foot">Of the ${tally.n} ${esc(grp.phrase)} cups you placed on the taste compass. A cup can be both sour and weak, so rows can add up to more than the total.</p>`
+        : `<p class="beanline">Place a few more of these cups on the taste compass to see what keeps going wrong.</p>`}
+    </div>
+    <div class="srow"><h2>what works for these</h2>
+      ${works.rows.length ? works.rows.map((r) => `<div class="kvrow"><b>${esc(r.name)}</b><span class="kval">${esc(r.text)}</span></div>`).join("") : `<p class="beanline">Fill in more recipe details to see what your best cups share.</p>`}
+      <p class="foot">What your top ${works.topN} of ${works.n} rated ${esc(grp.phrase)} brews have in common.${works.n < 15 ? " Early signal: it gets more reliable as you log more." : ""}</p>
+    </div>` : ""}
     <div class="srow metrics">
       <div class="num"><span class="nlab">brews logged</span><span class="stat">${all.length}</span></div>
       <div class="num"><span class="nlab">average, last ${last10.length}</span><span class="stat">${round(mean(last10.map((b) => b.rating)), 1)}</span></div>
@@ -4105,6 +4326,7 @@ function viewInsights() {
       ${pts.length >= 2 ? scatter(pts, f.fmt) : `<p class="beanline">Not enough brews with this detail yet.</p>`}
     </div>
     ${tasteMap(all)}`;
+  $$("[data-ig]", main).forEach((c) => (c.onclick = () => { insightGroup = c.dataset.ig; viewInsights(); }));
   $("#iFactor").onchange = (e) => { insightFactor = e.target.value; viewInsights(); };
   $("#iBag").onchange = (e) => { insightBag = e.target.value; viewInsights(); };
 }
